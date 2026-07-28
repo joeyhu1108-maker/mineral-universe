@@ -968,7 +968,7 @@ export function MaterialHumanBridgeCanvas({
   return (
     <Canvas
       camera={{ far: 5, fov: 9, near: 0.01, position: [0.37, 0.3, 1] }}
-      dpr={[1, 1.25]}
+      dpr={[1, 1.15]}
       eventPrefix="client"
       eventSource={eventSource.current ?? undefined}
       frameloop="demand"
@@ -1008,6 +1008,3 @@ export function MaterialHumanBridgeCanvas({
     </Canvas>
   );
 }
-
-useGLTF.preload(MODEL_PATH, DRACO_PATH);
-useGLTF.preload(LITHOS_MODEL_PATH);

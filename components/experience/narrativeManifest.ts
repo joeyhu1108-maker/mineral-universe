@@ -31,12 +31,10 @@ export type NarrativeChapterKey = NarrativeChapter["id"];
 export const storyNavigation = [
   { href: "#experience", id: "experience", index: "00", label: "Prologue" },
   { href: "#origin", id: "origin", index: "01", label: "Origin" },
-  { href: "#arrival", id: "arrival", index: "02", label: "Arrival" },
-  { href: "#formation", id: "formation", index: "03", label: "Formation" },
-  { href: "#craft", id: "craft", index: "04", label: "Craft" },
-  { href: "#design", id: "design", index: "05", label: "Design" },
-  { href: "#human", id: "human", index: "06", label: "Human" },
-  { href: "#epilogue", id: "epilogue", index: "07", label: "Epilogue" },
+  { href: "#field-note", id: "field-note", index: "02", label: "Evidence" },
+  { href: "#light-note", id: "light-note", index: "03", label: "Formation" },
+  { href: "#material-reveal", id: "material-reveal", index: "04", label: "Object" },
+  { href: "#material-archive", id: "material-archive", index: "05", label: "Archive" },
 ] as const;
 
 export const narrativeChapters = {

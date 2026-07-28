@@ -1,9 +1,6 @@
-import Image from "next/image";
-
 import { FieldNoteScreen } from "@/components/experience/FieldNoteScreen";
 import { LightNoteScreen } from "@/components/experience/LightNoteScreen";
 import { MaterialHumanSequence } from "@/components/experience/MaterialHumanSequence";
-import { NarrativeContinuity } from "@/components/experience/NarrativeContinuity";
 import { NarrativeVideoChapter } from "@/components/experience/NarrativeVideoChapter";
 import { narrativeChapters } from "@/components/experience/narrativeManifest";
 import { Header } from "@/components/ui/Header";
@@ -19,7 +16,6 @@ export default function Home() {
       <Header />
 
       <main id="story">
-        <NarrativeContinuity />
         <section className="hero-proof hero-proof--animate" id="experience">
           <div className="hero-film" aria-hidden="true">
             <video
@@ -39,14 +35,6 @@ export default function Home() {
                 type="video/mp4"
               />
             </video>
-            <Image
-              alt=""
-              className="hero-film__end-frame"
-              fill
-              priority
-              sizes="100vw"
-              src={assetPath("/media/narrative/v00-hero-last-frame.png")}
-            />
           </div>
           <div className="hero-proof__veil" aria-hidden="true" />
 
@@ -78,63 +66,16 @@ export default function Home() {
 
           <a className="hero-proof__scroll" href="#origin">
             <span>Scroll to trace</span>
-            <span aria-hidden="true">01 / 07 ↓</span>
+            <span aria-hidden="true">01 / 05 ↓</span>
           </a>
         </section>
 
         <NarrativeVideoChapter chapter={narrativeChapters.origin} />
-        <NarrativeVideoChapter chapter={narrativeChapters.arrival} />
         <FieldNoteScreen />
 
-        <NarrativeVideoChapter chapter={narrativeChapters.formation} />
         <LightNoteScreen />
 
-        <NarrativeVideoChapter chapter={narrativeChapters.craft} />
-        <NarrativeVideoChapter chapter={narrativeChapters.design} />
-        <MaterialHumanSequence human={narrativeChapters.human}>
-          <section
-            aria-labelledby="epilogue-title"
-            className="narrative-epilogue"
-            id="epilogue"
-          >
-            <div aria-hidden="true" className="narrative-epilogue__media">
-              <Image
-                alt=""
-                className="narrative-epilogue__still"
-                fill
-                sizes="100vw"
-                src={assetPath(
-                  "/media/narrative/v11-epilogue-lightfield-combined-fallback.png",
-                )}
-              />
-              <Image
-                alt=""
-                className="narrative-epilogue__bracelet-fallback"
-                fill
-                sizes="100vw"
-                src={assetPath(
-                  "/media/narrative/v07-bracelet-fallback-restored.webp",
-                )}
-              />
-              <div className="narrative-epilogue__veil" />
-            </div>
-
-            <div className="narrative-epilogue__copy">
-              <p className="narrative-epilogue__index">07 / EPILOGUE</p>
-              <h2 className="narrative-epilogue__title" id="epilogue-title">
-                Deep time, held close.
-              </h2>
-              <p className="narrative-epilogue__description">
-                From cosmic matter to human memory.
-              </p>
-            </div>
-
-            <div aria-hidden="true" className="narrative-epilogue__meta">
-              <span>MINERAL UNIVERSE</span>
-              <span>MATERIAL ARCHIVE / 2026</span>
-            </div>
-          </section>
-        </MaterialHumanSequence>
+        <MaterialHumanSequence />
         <SiteCoda />
       </main>
     </>

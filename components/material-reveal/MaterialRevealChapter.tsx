@@ -13,7 +13,6 @@ import { assetPath } from "@/lib/assetPath";
 
 import styles from "./MaterialRevealChapter.module.css";
 
-const CURSOR_LERP = 0.14;
 const INTERACTION_ROOT_MARGIN = "0px 0px 25% 0px";
 const INTERACTION_THRESHOLD = 0.9;
 
@@ -88,11 +87,7 @@ export function MaterialRevealChapter({
   sceneReady,
 }: MaterialRevealChapterProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const pointerFrameRef = useRef<number | null>(null);
-  const pointerTargetRef = useRef({ x: 0, y: 0 });
-  const pointerSmoothRef = useRef({ x: 0, y: 0 });
   const [interactionActive, setInteractionActive] = useState(false);
-  const [pointerVisible, setPointerVisible] = useState(false);
   const activeMaterial =
     LITHOS_MATERIALS.find((material) => material.id === activeMaterialId) ??
     null;
@@ -111,10 +106,10 @@ export function MaterialRevealChapter({
         ? {
             code: "CURSOR / BEAD FIELD",
             description:
-              "Move across the finished orbit. Geological source studies unfold from individual beads, then return to the design.",
+              "Cut, drilled and selected into one orbit. Move across the finished bracelet to reveal the real material held by each bead.",
             formula: "THE OBJECT REMAINS WHOLE",
             name: "FOUR REAL MATERIAL SOURCES",
-            note: "Drag to rotate. Move across a bead to reveal its material.",
+            note: "Move across a bead to reveal its material. Drag only when you want another angle.",
             title: "Move across the bracelet",
           }
         : {
@@ -132,14 +127,9 @@ export function MaterialRevealChapter({
     if (!section) return;
 
     const updateInteractionState = (enabled: boolean) => {
-      if (!enabled && pointerFrameRef.current !== null) {
-        window.cancelAnimationFrame(pointerFrameRef.current);
-        pointerFrameRef.current = null;
-      }
       setInteractionActive(enabled);
       if (!enabled) {
         onActiveMaterialChange(null);
-        setPointerVisible(false);
       }
       onInteractionEnabledChange(enabled);
     };
@@ -171,15 +161,6 @@ export function MaterialRevealChapter({
     return () => document.removeEventListener("keydown", clearScan);
   }, [onActiveMaterialChange]);
 
-  useEffect(
-    () => () => {
-      if (pointerFrameRef.current !== null) {
-        window.cancelAnimationFrame(pointerFrameRef.current);
-      }
-    },
-    [],
-  );
-
   return (
     <section
       aria-labelledby="material-reveal-title"
@@ -187,57 +168,12 @@ export function MaterialRevealChapter({
       data-active={activeMaterial ? "true" : "false"}
       data-interaction-active={interactionActive ? "true" : "false"}
       data-interactive="true"
-      data-pointer-visible={pointerVisible ? "true" : "false"}
       data-render-mode={renderMode}
       data-scene-ready={sceneReady ? "true" : "false"}
       data-study={activeMaterial?.id ?? "none"}
       id="material-reveal"
       onPointerLeave={() => {
         onActiveMaterialChange(null);
-        setPointerVisible(false);
-        if (pointerFrameRef.current !== null) {
-          window.cancelAnimationFrame(pointerFrameRef.current);
-          pointerFrameRef.current = null;
-        }
-      }}
-      onPointerMove={(event) => {
-        if (!interactionActive) return;
-        setPointerVisible(true);
-        const section = sectionRef.current;
-        if (!section) return;
-        pointerTargetRef.current.x = event.clientX;
-        pointerTargetRef.current.y = event.clientY;
-        if (pointerFrameRef.current !== null) return;
-        if (pointerSmoothRef.current.x === 0 && pointerSmoothRef.current.y === 0) {
-          pointerSmoothRef.current = { ...pointerTargetRef.current };
-          section.style.setProperty("--pointer-x", `${pointerTargetRef.current.x}px`);
-          section.style.setProperty("--pointer-y", `${pointerTargetRef.current.y}px`);
-        }
-
-        const updatePointer = () => {
-          const next = pointerSmoothRef.current;
-          const target = pointerTargetRef.current;
-
-          next.x += (target.x - next.x) * CURSOR_LERP;
-          next.y += (target.y - next.y) * CURSOR_LERP;
-
-          section.style.setProperty("--pointer-x", `${next.x}px`);
-          section.style.setProperty("--pointer-y", `${next.y}px`);
-
-          if (
-            Math.abs(target.x - next.x) > 0.25 ||
-            Math.abs(target.y - next.y) > 0.25
-          ) {
-            pointerFrameRef.current = window.requestAnimationFrame(updatePointer);
-            return;
-          }
-
-          section.style.setProperty("--pointer-x", `${target.x}px`);
-          section.style.setProperty("--pointer-y", `${target.y}px`);
-          pointerFrameRef.current = null;
-        };
-
-        pointerFrameRef.current = window.requestAnimationFrame(updatePointer);
       }}
       ref={sectionRef}
       style={
@@ -279,8 +215,8 @@ export function MaterialRevealChapter({
 
       <div className={styles.interface} data-material-reveal-interface>
         <div className={styles.copy}>
-          <p className={styles.index}>05A / MATERIAL REVEAL</p>
-          <p className={styles.phase}>RHYTHM / SELECTION / SOURCE</p>
+          <p className={styles.index}>04 / MATERIAL REVEAL</p>
+          <p className={styles.phase}>CRAFT / DESIGN / SOURCE</p>
           <h2 className={styles.title} id="material-reveal-title">
             Every bead carries
             <br />
@@ -314,19 +250,10 @@ export function MaterialRevealChapter({
 
         <div aria-hidden="true" className={styles.meta}>
           <span>MATERIAL MEMORY / INTERACTIVE</span>
-          <span>NEXT / 06 HUMAN</span>
+          <span>NEXT / 05 ARCHIVE</span>
         </div>
       </div>
 
-      <div
-        aria-hidden="true"
-        className={styles.cursorTrack}
-        data-material-reveal-cursor
-      >
-        <div className={styles.cursor}>
-          <span />
-        </div>
-      </div>
     </section>
   );
 }
