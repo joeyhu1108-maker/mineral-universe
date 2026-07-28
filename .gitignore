@@ -1,0 +1,46 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/.next.stale-*/
+/out/
+
+# production
+/build
+
+# local
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment
+.env*
+
+# typescript
+*.tsbuildinfo
+
+# blender
+*.blend1
+/archive/
+/blender/
+/deliverables/
+/proofs/
+/blender/.phase2-staging/
+/blender/scripts/__pycache__/
+
+# local handoff and generated duplicates
+/handoff.md
+**/* 2.ts
+**/* 2.tsx
+**/* 2.css
+/public/material-reveal-proof/
+/public/media/mineral-hero 2.webm
+/public/media/narrative/v01-earth-birth 2.mp4

@@ -1,0 +1,33 @@
+{
+  "name": "mineral-universe",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/drei": "latest",
+    "@react-three/fiber": "9.6.1",
+    "gsap": "latest",
+    "lenis": "latest",
+    "next": "15.5.20",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "three": "0.180.0",
+    "zustand": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/three": "0.180.0",
+    "eslint": "8.57.1",
+    "eslint-config-next": "15.5.20",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "pnpm@11.7.0"
+}

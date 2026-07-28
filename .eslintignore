@@ -1,0 +1,10 @@
+.next
+.next.stale-*
+archive
+blender
+deliverables
+next-env.d.ts
+out
+proofs
+public/draco-gltf
+public/material-reveal-proof
