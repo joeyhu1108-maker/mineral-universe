@@ -1,0 +1,819 @@
+.poster {
+  --paper: #efefec;
+  --paper-deep: #e6e6e2;
+  --poster-ink: #111312;
+  --poster-muted: rgba(17, 19, 18, 0.5);
+  --poster-line: rgba(17, 19, 18, 0.22);
+  position: relative;
+  color: var(--poster-ink);
+  background: var(--paper);
+  font-family: "Helvetica Neue", "Neue Haas Grotesk Text Pro", sans-serif;
+}
+
+.poster::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 4;
+  width: 1px;
+  pointer-events: none;
+  background: rgba(17, 19, 18, 0.08);
+  content: "";
+}
+
+.panel {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  scroll-margin-top: 68px;
+  isolation: isolate;
+  background-color: var(--paper);
+}
+
+.panel::after {
+  position: absolute;
+  right: clamp(32px, 4vw, 64px);
+  bottom: 0;
+  left: clamp(32px, 4vw, 64px);
+  z-index: 8;
+  height: 1px;
+  pointer-events: none;
+  background: var(--poster-line);
+  content: "";
+}
+
+.posterMasthead {
+  position: absolute;
+  top: clamp(102px, 13svh, 138px);
+  right: 50%;
+  left: 50%;
+  z-index: 7;
+  display: grid;
+  width: min(620px, 48vw);
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 42px;
+  transform: translateX(-50%);
+}
+
+.posterMasthead span:first-child,
+.posterMasthead span:last-child {
+  font-family: "Songti SC", STSong, serif;
+  font-size: clamp(42px, 4.2vw, 68px);
+  line-height: 1;
+}
+
+.posterMasthead span:nth-child(2) {
+  font-family: "Iowan Old Style", IowanOldStyle, Baskerville, serif;
+  font-size: 12px;
+  letter-spacing: 0.48em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.prologue {
+  min-height: max(96svh, 760px);
+}
+
+.prologue::before {
+  position: absolute;
+  top: 17%;
+  bottom: 11%;
+  left: 25%;
+  z-index: 6;
+  width: 1px;
+  pointer-events: none;
+  background: var(--poster-line);
+  content: "";
+}
+
+.prologueRock {
+  position: absolute;
+  top: 21%;
+  right: 12%;
+  z-index: 2;
+  width: 67%;
+  height: 56%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.prologueRock img {
+  object-fit: cover;
+  object-position: 59% center;
+  filter: grayscale(1) contrast(1.38) brightness(0.78);
+  transform: scale(1.08);
+}
+
+.prologueRock::after {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 64px 28px var(--paper);
+  pointer-events: none;
+  content: "";
+}
+
+.pixelStrip {
+  position: absolute;
+  top: 49%;
+  right: 9%;
+  z-index: 5;
+  width: 33%;
+  aspect-ratio: 15 / 7;
+  margin: 0;
+  opacity: 0.82;
+  mix-blend-mode: multiply;
+}
+
+.pixelStrip img {
+  object-fit: cover;
+}
+
+.prologueCopy {
+  position: absolute;
+  bottom: 10%;
+  left: clamp(56px, 7vw, 112px);
+  z-index: 7;
+  width: min(37vw, 510px);
+}
+
+.prologueCopy > p:first-child,
+.formationCopy > p:first-child,
+.specimenCopy > p:first-child {
+  margin: 0;
+  color: var(--poster-muted);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+
+.prologueCopy h1,
+.specimenCopy h2,
+.formationCopy h2 {
+  margin: 20px 0 0;
+  font-family: "Iowan Old Style", IowanOldStyle, Baskerville, "Times New Roman", serif;
+  font-size: clamp(48px, 5vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+.prologueCopy h1 span,
+.specimenCopy h2 span,
+.formationCopy h2 span {
+  display: block;
+  color: rgba(17, 19, 18, 0.58);
+  font-style: italic;
+}
+
+.prologueCopy > p:last-child,
+.specimenCopy > p:last-child,
+.formationCopy > p:last-child {
+  width: min(100%, 390px);
+  margin: 28px 0 0;
+  color: rgba(17, 19, 18, 0.62);
+  font-family: "Iowan Old Style", IowanOldStyle, Baskerville, serif;
+  font-size: 15px;
+  line-height: 1.58;
+}
+
+.verticalNote {
+  position: absolute;
+  z-index: 7;
+  margin: 0;
+  color: rgba(17, 19, 18, 0.48);
+  font-family: "Songti SC", STSong, serif;
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  line-height: 2.7;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.verticalNoteLeft {
+  top: 48%;
+  left: 3.2%;
+}
+
+.verticalNoteRight {
+  top: 45%;
+  right: 4.5%;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.28em;
+}
+
+.scrollCue {
+  position: absolute;
+  right: clamp(32px, 4vw, 64px);
+  bottom: 28px;
+  z-index: 9;
+  display: flex;
+  gap: 18px;
+  color: rgba(17, 19, 18, 0.54);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.phaseHeader {
+  position: absolute;
+  top: 92px;
+  right: clamp(32px, 4vw, 64px);
+  left: clamp(32px, 4vw, 64px);
+  z-index: 7;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--poster-line);
+  color: var(--poster-muted);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.origin {
+  min-height: max(80svh, 720px);
+}
+
+.origin::before {
+  position: absolute;
+  top: 19%;
+  right: 12%;
+  bottom: 11%;
+  left: 7%;
+  z-index: 1;
+  border: 1px solid rgba(17, 19, 18, 0.13);
+  border-left: 0;
+  pointer-events: none;
+  content: "";
+  transform: skewY(-4deg);
+}
+
+.originBody {
+  position: absolute;
+  top: 16%;
+  right: 5%;
+  z-index: 2;
+  width: 62%;
+  height: 56%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.originBody img,
+.originCrop img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.22) brightness(1.06);
+}
+
+.originBody img {
+  object-position: 64% center;
+}
+
+.originBody::after {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 72px 46px var(--paper);
+  content: "";
+}
+
+.originCrop {
+  position: absolute;
+  top: 22%;
+  left: 5%;
+  z-index: 4;
+  width: 24%;
+  height: 28%;
+  margin: 0;
+  border: 1px solid var(--poster-line);
+  overflow: hidden;
+}
+
+.originCrop img {
+  object-position: 18% center;
+  transform: scale(1.55);
+}
+
+.originStatement {
+  position: absolute;
+  top: 22%;
+  left: 31%;
+  z-index: 6;
+  width: min(38vw, 520px);
+  margin: 0;
+  font-family: "Iowan Old Style", IowanOldStyle, Baskerville, serif;
+  font-size: clamp(25px, 2.5vw, 39px);
+  font-style: italic;
+  line-height: 1.03;
+}
+
+.splitTitle {
+  position: absolute;
+  right: 4%;
+  bottom: 14%;
+  left: 2%;
+  z-index: 7;
+  display: grid;
+  grid-template-columns: 1fr 0.4fr 1fr;
+  margin: 0;
+  font-size: clamp(55px, 8.2vw, 132px);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+  line-height: 0.8;
+}
+
+.splitTitle span:nth-child(2) {
+  text-align: center;
+}
+
+.splitTitle span:last-child {
+  text-align: right;
+}
+
+.originFootnote {
+  position: absolute;
+  bottom: 6%;
+  left: 7%;
+  z-index: 7;
+  margin: 0;
+  color: var(--poster-muted);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  line-height: 1.65;
+  text-transform: uppercase;
+}
+
+.specimen {
+  min-height: max(84svh, 760px);
+}
+
+.specimen::before {
+  position: absolute;
+  top: 23%;
+  right: 7%;
+  bottom: 16%;
+  left: 38%;
+  z-index: 1;
+  border: 1px solid rgba(17, 19, 18, 0.15);
+  pointer-events: none;
+  content: "";
+}
+
+.specimenIndex {
+  position: absolute;
+  top: 17%;
+  left: 5%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  color: rgba(17, 19, 18, 0.16);
+  font-size: clamp(72px, 9vw, 144px);
+  font-weight: 300;
+  letter-spacing: -0.08em;
+  line-height: 0.7;
+}
+
+.specimenBody {
+  position: absolute;
+  top: 20%;
+  right: 7%;
+  z-index: 2;
+  width: 64%;
+  height: 57%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.specimenBody img {
+  object-fit: cover;
+  object-position: 58% center;
+  filter: grayscale(1) contrast(1.38) brightness(0.8);
+  transform: scale(1.08);
+}
+
+.specimenBody::after {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 58px 26px var(--paper);
+  content: "";
+}
+
+.specimenScan {
+  position: absolute;
+  top: 26%;
+  right: 6%;
+  z-index: 5;
+  width: 20%;
+  height: 26%;
+  margin: 0;
+  border: 1px solid var(--poster-line);
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+
+.specimenScan img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.7);
+}
+
+.specimenCopy {
+  position: absolute;
+  top: 47%;
+  left: 7%;
+  z-index: 7;
+  width: min(36vw, 480px);
+}
+
+.specimenCopy h2,
+.formationCopy h2 {
+  font-size: clamp(45px, 4.7vw, 70px);
+}
+
+.specimenMetadata {
+  position: absolute;
+  right: 7%;
+  bottom: 9%;
+  z-index: 7;
+  display: grid;
+  width: 55%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--poster-line);
+}
+
+.specimenMetadata div {
+  padding: 0 15px;
+  border-left: 1px solid var(--poster-line);
+}
+
+.specimenMetadata dt,
+.specimenMetadata dd {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.specimenMetadata dt {
+  color: rgba(17, 19, 18, 0.62);
+}
+
+.specimenMetadata dd {
+  margin-top: 5px;
+}
+
+.sourceLink {
+  position: absolute;
+  bottom: 9%;
+  left: 7%;
+  z-index: 7;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  color: rgba(17, 19, 18, 0.62);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.formation {
+  min-height: max(89svh, 800px);
+}
+
+.formationCopy {
+  position: absolute;
+  top: 17%;
+  left: 7%;
+  z-index: 7;
+  width: min(38vw, 510px);
+}
+
+.crystalBody {
+  position: absolute;
+  top: 12%;
+  right: -5%;
+  z-index: 2;
+  width: 74%;
+  height: 58%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.crystalBody img {
+  object-fit: contain;
+  object-position: 70% center;
+  filter: grayscale(1) contrast(1.35) brightness(0.92);
+  transform: scale(0.98);
+}
+
+.crystalBody::after {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 86px 54px var(--paper);
+  content: "";
+}
+
+.beadStudy {
+  position: absolute;
+  top: 48%;
+  left: 9%;
+  z-index: 5;
+  width: clamp(220px, 24vw, 350px);
+  aspect-ratio: 1;
+  margin: 0;
+}
+
+.beadStudy::before {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid rgba(17, 19, 18, 0.42);
+  border-radius: 50%;
+  content: "";
+  transform: translate(-6%, 7%);
+}
+
+.beadStudy img {
+  border-radius: 50%;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.2);
+}
+
+.beadStudy figcaption {
+  position: absolute;
+  right: 0;
+  bottom: -28px;
+  left: 0;
+  color: var(--poster-muted);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.materialStrip {
+  position: absolute;
+  right: 7%;
+  bottom: 15%;
+  z-index: 7;
+  display: grid;
+  width: 55%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--poster-line);
+  border-bottom: 1px solid var(--poster-line);
+}
+
+.materialStrip figure {
+  min-width: 0;
+  margin: 0;
+  border-left: 1px solid var(--poster-line);
+}
+
+.materialStrip figure > div {
+  position: relative;
+  aspect-ratio: 1.15;
+  overflow: hidden;
+}
+
+.materialStrip img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15);
+  transition: filter 300ms ease;
+}
+
+.materialStrip figure:hover img {
+  filter: grayscale(0.25) contrast(1.04);
+}
+
+.materialStrip figcaption {
+  min-height: 48px;
+  padding: 10px 8px;
+  color: rgba(17, 19, 18, 0.56);
+  font-size: 7px;
+  letter-spacing: 0.11em;
+  line-height: 1.45;
+}
+
+.formationStatement {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  left: 5%;
+  z-index: 7;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: clamp(58px, 8vw, 124px);
+  font-weight: 500;
+  letter-spacing: -0.075em;
+  line-height: 0.8;
+}
+
+.formationStatement span {
+  font-family: "Iowan Old Style", IowanOldStyle, Baskerville, serif;
+  font-size: 0.44em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.formationCredit {
+  position: absolute;
+  top: 18%;
+  right: 31%;
+  z-index: 8;
+  width: 250px;
+  margin: 0;
+  color: rgba(17, 19, 18, 0.62);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.55;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .poster::before,
+  .verticalNote,
+  .origin::before,
+  .specimen::before {
+    display: none;
+  }
+
+  .panel {
+    min-height: 900px;
+  }
+
+  .posterMasthead {
+    top: 94px;
+    width: calc(100% - 40px);
+    gap: 18px;
+  }
+
+  .posterMasthead span:first-child,
+  .posterMasthead span:last-child {
+    font-size: 36px;
+  }
+
+  .posterMasthead span:nth-child(2) {
+    overflow: hidden;
+    font-size: 8px;
+    letter-spacing: 0.22em;
+  }
+
+  .prologueRock {
+    top: 18%;
+    right: -12%;
+    width: 112%;
+    height: 48%;
+  }
+
+  .pixelStrip {
+    top: 43%;
+    right: 4%;
+    width: 52%;
+  }
+
+  .prologueCopy,
+  .specimenCopy,
+  .formationCopy {
+    right: 20px;
+    bottom: 84px;
+    left: 20px;
+    width: auto;
+  }
+
+  .prologueCopy h1,
+  .specimenCopy h2,
+  .formationCopy h2 {
+    font-size: clamp(44px, 12vw, 62px);
+  }
+
+  .phaseHeader {
+    top: 84px;
+    right: 20px;
+    left: 20px;
+  }
+
+  .originBody {
+    top: 16%;
+    right: -28%;
+    width: 126%;
+    height: 52%;
+  }
+
+  .originCrop {
+    top: 23%;
+    left: 20px;
+    width: 38%;
+    height: 20%;
+  }
+
+  .originStatement {
+    top: 47%;
+    left: 20px;
+    width: 72%;
+  }
+
+  .splitTitle {
+    right: 20px;
+    bottom: 15%;
+    left: 20px;
+    display: block;
+    font-size: 72px;
+  }
+
+  .splitTitle span {
+    display: block;
+    text-align: left !important;
+  }
+
+  .originFootnote {
+    bottom: 6%;
+    left: 20px;
+  }
+
+  .specimenIndex {
+    top: 16%;
+    left: 20px;
+  }
+
+  .specimenBody {
+    top: 19%;
+    right: -16%;
+    width: 112%;
+    height: 47%;
+  }
+
+  .specimenScan {
+    top: 25%;
+    right: 20px;
+    width: 34%;
+    height: 18%;
+  }
+
+  .specimenCopy {
+    top: auto;
+    bottom: 180px;
+  }
+
+  .specimenMetadata {
+    right: 20px;
+    bottom: 72px;
+    left: 20px;
+    width: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+  }
+
+  .sourceLink {
+    display: none;
+  }
+
+  .crystalBody {
+    top: 16%;
+    right: -22%;
+    width: 122%;
+    height: 42%;
+  }
+
+  .formationCopy {
+    top: 16%;
+    bottom: auto;
+  }
+
+  .beadStudy {
+    top: 50%;
+    left: 20px;
+    width: 42vw;
+  }
+
+  .materialStrip {
+    right: 20px;
+    bottom: 112px;
+    left: 20px;
+    width: auto;
+  }
+
+  .materialStrip figcaption {
+    display: none;
+  }
+
+  .formationStatement {
+    right: 20px;
+    bottom: 46px;
+    left: 20px;
+    font-size: 12vw;
+  }
+
+  .formationCredit {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .materialStrip img {
+    transition: none;
+  }
+}

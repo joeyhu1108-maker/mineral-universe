@@ -2318,3 +2318,169 @@ html {
     transition: none;
   }
 }
+
+/* Lithos research folio */
+
+html,
+body {
+  background: #efefec;
+}
+
+body {
+  color: #111312;
+}
+
+.site-header {
+  border-bottom-color: rgba(17, 19, 18, 0.18);
+  color: rgba(17, 19, 18, 0.76);
+  background: rgba(239, 239, 236, 0.96);
+}
+
+.site-header__brand {
+  color: #111312;
+  letter-spacing: 0.18em;
+}
+
+.site-header__mark {
+  width: 8px;
+  height: 8px;
+  border-color: #111312;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+.site-header__mark::after {
+  display: none;
+}
+
+.site-header__nav-item {
+  color: rgba(17, 19, 18, 0.4);
+}
+
+.site-header__nav-item > span {
+  color: rgba(17, 19, 18, 0.28);
+}
+
+.site-header__nav-item:hover,
+.site-header__nav-item:focus-visible,
+.site-header__nav-item[aria-current="location"],
+.site-header__nav-item[aria-current="location"] > span {
+  color: #111312;
+}
+
+.site-header__nav-item::after {
+  background: #111312;
+}
+
+.site-header__index {
+  color: rgba(17, 19, 18, 0.48);
+}
+
+.system-screen {
+  color: #111312;
+  background: #efefec;
+}
+
+.system-screen__index,
+.system-screen p:not(.system-screen__index) {
+  color: rgba(17, 19, 18, 0.5);
+}
+
+.site-coda {
+  min-height: 100svh;
+  padding: clamp(112px, 15svh, 160px) clamp(32px, 4vw, 64px) 0;
+  color: #111312;
+  background: #efefec;
+}
+
+.site-coda::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  height: auto;
+  background: rgba(17, 19, 18, 0.08);
+}
+
+.site-coda__intro {
+  grid-template-columns: minmax(180px, 0.55fr) minmax(480px, 1.45fr);
+}
+
+.site-coda__eyebrow {
+  color: rgba(17, 19, 18, 0.48);
+}
+
+.site-coda__title {
+  color: #111312;
+  font-size: clamp(58px, 6.6vw, 104px);
+}
+
+.site-coda__title span {
+  color: rgba(17, 19, 18, 0.5);
+}
+
+.site-coda__description {
+  color: rgba(17, 19, 18, 0.62);
+}
+
+.site-coda__materials {
+  margin-top: clamp(72px, 10svh, 112px);
+  border-color: rgba(17, 19, 18, 0.2);
+}
+
+.site-coda__material {
+  border-color: rgba(17, 19, 18, 0.18);
+}
+
+.site-coda__material:nth-child(2) {
+  transform: translateY(42px);
+}
+
+.site-coda__material:nth-child(3) {
+  transform: translateY(-24px);
+}
+
+.site-coda__material:nth-child(4) {
+  transform: translateY(20px);
+}
+
+.site-coda__figure {
+  background: #e3e3df;
+}
+
+.site-coda__figure img {
+  filter: grayscale(1) contrast(1.12);
+}
+
+.site-coda__material:hover .site-coda__figure img {
+  filter: grayscale(0.15) contrast(1.02);
+}
+
+.site-coda__material-copy {
+  border-top: 1px solid rgba(17, 19, 18, 0.16);
+}
+
+.site-coda__material-copy h3 {
+  color: #111312;
+}
+
+.site-coda__material-copy > p:first-child,
+.site-coda__material-copy > p:last-child,
+.site-coda__closing {
+  color: rgba(17, 19, 18, 0.5);
+}
+
+.site-coda__closing {
+  margin-top: 54px;
+  border-top: 1px solid rgba(17, 19, 18, 0.18);
+}
+
+.site-coda__closing a {
+  color: #111312;
+}
+
+@media (max-width: 900px) {
+  .site-coda__material:nth-child(n) {
+    transform: none;
+  }
+}

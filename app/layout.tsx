@@ -8,10 +8,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "MINERAL UNIVERSE | From Earth to Wrist",
   description:
-    "An eight-chapter cinematic journey from planetary matter to personal memory.",
+    "An editorial material study from planetary matter to a wearable mineral object.",
   openGraph: {
     description:
-      "An eight-chapter cinematic journey from planetary matter to personal memory.",
+      "An editorial material study from planetary matter to a wearable mineral object.",
     siteName: "MINERAL UNIVERSE",
     title: "MINERAL UNIVERSE | From Earth to Wrist",
     type: "website",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     description:
-      "An eight-chapter cinematic journey from planetary matter to personal memory.",
+      "An editorial material study from planetary matter to a wearable mineral object.",
     title: "MINERAL UNIVERSE | From Earth to Wrist",
   },
 };
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#e3eaed",
+  themeColor: "#efefec",
 };
 
 const assetVariables = {

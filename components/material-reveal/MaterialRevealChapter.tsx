@@ -215,12 +215,12 @@ export function MaterialRevealChapter({
 
       <div className={styles.interface} data-material-reveal-interface>
         <div className={styles.copy}>
-          <p className={styles.index}>04 / MATERIAL REVEAL</p>
-          <p className={styles.phase}>CRAFT / DESIGN / SOURCE</p>
+          <p className={styles.index}>04 / COMPOSED OBJECT</p>
+          <p className={styles.phase}>STONE / RHYTHM / MEMORY</p>
           <h2 className={styles.title} id="material-reveal-title">
-            Every bead carries
+            Matter closes
             <br />
-            <em>another scale of time.</em>
+            <em>into one orbit.</em>
           </h2>
           <p className={styles.description}>{materialFieldState.description}</p>
         </div>
@@ -249,8 +249,8 @@ export function MaterialRevealChapter({
         </aside>
 
         <div aria-hidden="true" className={styles.meta}>
-          <span>MATERIAL MEMORY / INTERACTIVE</span>
-          <span>NEXT / 05 ARCHIVE</span>
+          <span>LITHOS 01 / INTERACTIVE MATERIAL STUDY</span>
+          <span>NEXT / 05 MATERIAL ARCHIVE</span>
         </div>
       </div>
 

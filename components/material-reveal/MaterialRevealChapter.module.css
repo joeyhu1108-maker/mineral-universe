@@ -1,13 +1,13 @@
 .root {
-  --active-accent: #62b8ff;
-  --material-human-overlay-opacity: 0.2;
+  --active-accent: #356d72;
+  --material-human-overlay-opacity: 0;
   position: relative;
   width: 100%;
   height: 100svh;
   min-height: 720px;
   overflow: hidden;
-  color: #172129;
-  background: #e8eef0;
+  color: #111312;
+  background: #efefec;
   isolation: isolate;
 }
 
@@ -17,36 +17,26 @@
 
 .root::before {
   position: absolute;
-  inset: 0;
+  top: 14%;
+  right: 4%;
+  bottom: 8%;
+  left: 43%;
   z-index: 1;
   pointer-events: none;
   content: "";
-  opacity: var(--material-human-overlay-opacity);
-  background:
-    linear-gradient(90deg, rgba(242, 246, 247, 0.98) 0%, rgba(242, 246, 247, 0.9) 30%, rgba(234, 240, 241, 0.16) 54%, transparent 71%),
-    linear-gradient(180deg, rgba(215, 226, 230, 0.28), transparent 12%, transparent 78%, rgba(207, 219, 223, 0.28));
-  transition: opacity 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(17, 19, 18, 0.16);
 }
 
 .atmosphere {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: var(--material-human-overlay-opacity);
-  background:
-    radial-gradient(circle at 65% 43%, rgba(255, 255, 255, 0.94) 0 9%, rgba(207, 226, 230, 0.54) 30%, transparent 49%),
-    radial-gradient(circle at 68% 62%, rgba(177, 205, 211, 0.28), transparent 32%),
-    radial-gradient(circle at 4% 88%, rgba(255, 230, 213, 0.3), transparent 25%);
-  transition: opacity 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  display: none;
 }
 
 .root[data-active="true"]::before {
-  opacity: 0.56;
+  border-color: color-mix(in srgb, var(--active-accent) 52%, transparent);
 }
 
 .root[data-active="true"] .atmosphere {
-  opacity: 0.24;
+  opacity: 0;
 }
 
 .scene {
@@ -62,9 +52,8 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  opacity: var(--material-human-overlay-opacity);
+  opacity: 1;
   transition: opacity 160ms linear;
-  animation: sceneArrive 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .root[data-scene-ready="true"] .scene {
@@ -73,7 +62,8 @@
 }
 
 .sceneImage {
-  object-fit: fill;
+  object-fit: cover;
+  filter: grayscale(0.82) contrast(1.08) brightness(1.06);
   user-select: none;
 }
 
@@ -98,11 +88,10 @@
 
 .copy {
   position: absolute;
-  top: 18.5vh;
-  left: clamp(52px, 7vw, 112px);
+  top: 16vh;
+  left: clamp(48px, 6vw, 96px);
   z-index: 2;
-  width: min(38vw, 510px);
-  animation: interfaceArrive 1.05s 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  width: min(35vw, 470px);
 }
 
 .index,
@@ -125,7 +114,7 @@
 
 .phase {
   margin-top: 27px;
-  color: rgba(23, 33, 41, 0.42);
+  color: rgba(17, 19, 18, 0.42);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -134,7 +123,7 @@
 .title {
   max-width: 8.6em;
   margin: 22px 0 0;
-  color: #172129;
+  color: #111312;
   font-family: "Iowan Old Style", IowanOldStyle, Baskerville, "Times New Roman", serif;
   font-size: clamp(46px, 4.7vw, 68px);
   font-weight: 400;
@@ -143,14 +132,14 @@
 }
 
 .title em {
-  color: #526168;
+  color: rgba(17, 19, 18, 0.55);
   font-weight: 400;
 }
 
 .description {
   width: min(100%, 390px);
   margin: 28px 0 0;
-  color: rgba(23, 33, 41, 0.68);
+  color: rgba(17, 19, 18, 0.64);
   font-family: "Iowan Old Style", IowanOldStyle, Baskerville, "Times New Roman", serif;
   font-size: 15px;
   letter-spacing: 0.005em;
@@ -161,7 +150,7 @@
   position: absolute;
   top: clamp(460px, 55vh, 520px);
   bottom: auto;
-  left: clamp(52px, 7vw, 112px);
+  left: clamp(48px, 6vw, 96px);
   z-index: 2;
   width: min(32vw, 390px);
   min-height: 112px;
@@ -169,7 +158,6 @@
   opacity: 0.6;
   transform: translateY(7px);
   transition: opacity 300ms ease, transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
-  animation: interfaceArrive 1.05s 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .archive::before {
@@ -180,7 +168,7 @@
   height: 1px;
   pointer-events: none;
   content: "";
-  background: rgba(53, 69, 76, 0.19);
+  background: rgba(17, 19, 18, 0.2);
 }
 
 .archive::after {
@@ -209,7 +197,7 @@
 }
 
 .archiveCode {
-  color: #728087;
+  color: rgba(17, 19, 18, 0.52);
   font-size: 8px;
   font-weight: 650;
   letter-spacing: 0.2em;
@@ -217,7 +205,7 @@
 
 .archiveCopy h3 {
   margin: 6px 0 0;
-  color: #233138;
+  color: #111312;
   font-family: "Iowan Old Style", IowanOldStyle, Baskerville, "Times New Roman", serif;
   font-size: clamp(22px, 1.7vw, 28px);
   font-weight: 400;
@@ -227,21 +215,21 @@
 
 .archiveName {
   margin-top: 7px;
-  color: #54636a;
+  color: rgba(17, 19, 18, 0.58);
   font-size: 7px;
   letter-spacing: 0.11em;
 }
 
 .archiveFormula {
   margin-top: 4px;
-  color: #869197;
+  color: rgba(17, 19, 18, 0.42);
   font-size: 8px;
   letter-spacing: 0.13em;
 }
 
 .archiveNote {
   margin: 8px 0 0;
-  color: #5f6d73;
+  color: rgba(17, 19, 18, 0.62);
   font-family: "Iowan Old Style", IowanOldStyle, Baskerville, "Times New Roman", serif;
   font-size: 13px;
   line-height: 1.3;
@@ -255,34 +243,10 @@
   z-index: 2;
   display: flex;
   justify-content: space-between;
-  color: rgba(23, 33, 41, 0.42);
+  color: rgba(17, 19, 18, 0.46);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.16em;
-}
-
-@keyframes sceneArrive {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.04);
-  }
-
-  to {
-    opacity: var(--material-human-overlay-opacity);
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
-@keyframes interfaceArrive {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 @media (max-width: 1100px) {
@@ -307,12 +271,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene,
-  .copy,
-  .archive {
-    animation: none;
-  }
-
   .archive {
     transition: none;
   }
