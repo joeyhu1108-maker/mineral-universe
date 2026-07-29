@@ -10,16 +10,18 @@
   font-family: "Helvetica Neue", "Neue Haas Grotesk Text Pro", sans-serif;
 }
 
-.poster::before {
+.motionSpine {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
   z-index: 4;
+  display: block;
   width: 1px;
   pointer-events: none;
   background: rgba(17, 19, 18, 0.08);
-  content: "";
+  transform-origin: top;
+  will-change: transform;
 }
 
 .panel {
@@ -634,7 +636,7 @@
 }
 
 @media (max-width: 900px) {
-  .poster::before,
+  .motionSpine,
   .verticalNote,
   .origin::before,
   .specimen::before {

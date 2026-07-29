@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { assetPath } from "@/lib/assetPath";
 
+import { MineralTransformationMotion } from "./MineralTransformationMotion";
 import styles from "./MineralTransformationPoster.module.css";
 
 const specimenMetadata = [
@@ -39,7 +40,10 @@ export function MineralTransformationPoster() {
     <article
       aria-label="A mineral transformation study from planetary matter to a finished object"
       className={styles.poster}
+      data-motion-root="mineral-transformation"
     >
+      <MineralTransformationMotion />
+
       <section className={`${styles.panel} ${styles.prologue}`} id="experience">
         <header className={styles.posterMasthead}>
           <span aria-hidden="true">岩</span>
@@ -57,7 +61,11 @@ export function MineralTransformationPoster() {
           />
         </figure>
 
-        <figure aria-hidden="true" className={styles.pixelStrip}>
+        <figure
+          aria-hidden="true"
+          className={styles.pixelStrip}
+          data-motion="pixel-slice"
+        >
           <Image
             alt=""
             fill
@@ -143,7 +151,7 @@ export function MineralTransformationPoster() {
           <span>102</span>
         </div>
 
-        <figure className={styles.specimenBody}>
+        <figure className={styles.specimenBody} data-motion="specimen-body">
           <Image
             alt="Weathered Antarctic meteorite GRO 17102,0 with a small sorrel plant"
             fill
@@ -153,7 +161,11 @@ export function MineralTransformationPoster() {
           />
         </figure>
 
-        <figure aria-hidden="true" className={styles.specimenScan}>
+        <figure
+          aria-hidden="true"
+          className={styles.specimenScan}
+          data-motion="specimen-scan"
+        >
           <Image
             alt=""
             fill
@@ -210,7 +222,10 @@ export function MineralTransformationPoster() {
           </p>
         </div>
 
-        <figure className={styles.crystalBody}>
+        <figure
+          className={styles.crystalBody}
+          data-motion="formation-crystal"
+        >
           <Image
             alt="A project-authored transparent crystal cluster study"
             fill
@@ -221,7 +236,7 @@ export function MineralTransformationPoster() {
           />
         </figure>
 
-        <figure className={styles.beadStudy}>
+        <figure className={styles.beadStudy} data-motion="formation-unit">
           <Image
             alt="Natural quartz material detail"
             fill
@@ -231,7 +246,11 @@ export function MineralTransformationPoster() {
           <figcaption>UNIT / 02 · NATURAL QUARTZ</figcaption>
         </figure>
 
-        <div className={styles.materialStrip} aria-label="Four Lithos material studies">
+        <div
+          aria-label="Four Lithos material studies"
+          className={styles.materialStrip}
+          data-motion="formation-materials"
+        >
           {materialStudies.map((material) => (
             <figure key={material.code}>
               <div>
