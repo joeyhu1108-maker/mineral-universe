@@ -46,6 +46,22 @@ export function MineralTransformationPoster() {
 
       <section className={`${styles.panel} ${styles.prologue}`} id="experience">
         <div aria-hidden="true" className={styles.prologueMedia}>
+          <Image
+            alt=""
+            className={styles.prologueDepth}
+            fill
+            priority
+            sizes="100vw"
+            src={assetPath("/media/narrative/k02-formation-nucleation.png")}
+          />
+          <Image
+            alt=""
+            className={styles.prologueCrystalFrame}
+            fill
+            priority
+            sizes="100vw"
+            src={assetPath("/media/mineral-hero-first-frame-restored.webp")}
+          />
           <video
             autoPlay
             className={styles.prologueFilm}
@@ -53,7 +69,7 @@ export function MineralTransformationPoster() {
             muted
             playsInline
             poster={assetPath("/media/mineral-hero-first-frame-restored.webp")}
-            preload="auto"
+            preload="metadata"
           >
             <source
               src={assetPath("/media/mineral-hero.webm")}
@@ -174,7 +190,6 @@ export function MineralTransformationPoster() {
           <Image
             alt="Weathered Antarctic meteorite GRO 17102,0 with a small sorrel plant"
             fill
-            priority
             sizes="58vw"
             src={assetPath("/media/field-note-02-desktop-restored.webp")}
           />

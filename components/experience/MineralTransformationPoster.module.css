@@ -822,15 +822,23 @@
 
 @keyframes cinematicFieldEnter {
   from {
-    filter: blur(10px);
     opacity: 0;
     transform: translateY(20px);
   }
 
   to {
-    filter: blur(0);
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes prologueDepthDrift {
+  from {
+    transform: scale(1.035) translate3d(-0.45%, 0, 0);
+  }
+
+  to {
+    transform: scale(1.085) translate3d(0.55%, -0.35%, 0);
   }
 }
 
@@ -875,17 +883,71 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: #02050a;
+  background: #010409;
+}
+
+.prologueDepth {
+  z-index: 0;
+  object-fit: cover;
+  object-position: 62% center;
+  filter: brightness(0.48) contrast(1.22) saturate(0.58)
+    hue-rotate(174deg);
+  animation: prologueDepthDrift 24s ease-in-out infinite alternate;
+  transform-origin: 62% 48%;
+  will-change: transform;
+}
+
+.prologueCrystalFrame,
+.prologueFilm {
+  pointer-events: none;
+  filter: brightness(0.46) contrast(2.15) saturate(0.42) hue-rotate(-8deg);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(
+    ellipse 58% 48% at 52% 42%,
+    #000 0 58%,
+    rgba(0, 0, 0, 0.72) 75%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 58% 48% at 52% 42%,
+    #000 0 58%,
+    rgba(0, 0, 0, 0.72) 75%,
+    transparent 100%
+  );
+}
+
+.prologueCrystalFrame {
+  z-index: 1;
+  object-fit: cover;
+  object-position: 52% 46%;
+  opacity: 0.04;
 }
 
 .prologueMedia::after {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
   background:
-    radial-gradient(circle at 50% 46%, transparent 0%, rgba(2, 5, 10, 0.08) 38%, rgba(2, 5, 10, 0.68) 100%),
-    linear-gradient(180deg, rgba(2, 5, 10, 0.24), transparent 32%, rgba(2, 5, 10, 0.42));
+    radial-gradient(
+      ellipse 40% 48% at 50% 51%,
+      rgba(1, 4, 8, 0.6) 0%,
+      rgba(1, 4, 8, 0.34) 50%,
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse at 53% 45%,
+      transparent 0 30%,
+      rgba(1, 4, 8, 0.18) 58%,
+      rgba(1, 4, 8, 0.74) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(1, 4, 8, 0.34),
+      transparent 24%,
+      transparent 67%,
+      rgba(1, 4, 8, 0.68)
+    );
   content: "";
 }
 
@@ -894,13 +956,12 @@
   top: 0;
   left: 50%;
   display: block;
-  width: 120%;
-  height: 120%;
+  z-index: 2;
+  width: 110%;
+  height: 110%;
   object-fit: cover;
-  object-position: center top;
-  pointer-events: none;
-  filter: invert(1) brightness(0.54) contrast(1.28) saturate(0.72)
-    hue-rotate(166deg);
+  object-position: 52% 46%;
+  opacity: 0.26;
   transform: translateX(-50%);
 }
 
@@ -1449,6 +1510,11 @@
 @media (prefers-reduced-motion: reduce) {
   .prologueFilm {
     display: none;
+  }
+
+  .prologueDepth {
+    animation: none;
+    transform: scale(1.035);
   }
 
   .cinematic .prologueBadge,
