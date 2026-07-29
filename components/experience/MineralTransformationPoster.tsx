@@ -63,8 +63,8 @@ export function MineralTransformationPoster() {
             src={assetPath("/media/mineral-hero-first-frame-restored.webp")}
           />
           <video
-            autoPlay
             className={styles.prologueFilm}
+            data-motion="prologue-film"
             loop
             muted
             playsInline

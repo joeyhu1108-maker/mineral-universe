@@ -17,6 +17,62 @@ export function MineralTransformationMotion() {
     const root = spine?.closest("[data-motion-root]") as HTMLElement | null;
     if (!spine || !root) return;
 
+    const prologue = root.querySelector<HTMLElement>("#experience");
+    const prologueFilm = root.querySelector<HTMLVideoElement>(
+      '[data-motion="prologue-film"]',
+    );
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    const supportsMotionPreferenceEvents =
+      typeof reducedMotion.addEventListener === "function";
+    let prologueVisible = false;
+
+    const syncPrologueFilm = () => {
+      if (!prologueFilm) return;
+
+      const shouldPlay =
+        prologueVisible && !document.hidden && !reducedMotion.matches;
+
+      if (shouldPlay && prologueFilm.paused) {
+        void prologueFilm.play().catch(() => undefined);
+      } else if (!shouldPlay && !prologueFilm.paused) {
+        prologueFilm.pause();
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      syncPrologueFilm();
+    };
+    const handleMotionPreferenceChange = () => {
+      syncPrologueFilm();
+    };
+    const prologueObserver =
+      prologue && prologueFilm && "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            ([entry]) => {
+              prologueVisible = entry?.isIntersecting ?? false;
+              syncPrologueFilm();
+            },
+            { threshold: 0.01 },
+          )
+        : null;
+
+    if (prologue && prologueFilm) {
+      if (prologueObserver) {
+        const bounds = prologue.getBoundingClientRect();
+        prologueVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+        prologueObserver.observe(prologue);
+      }
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+      if (supportsMotionPreferenceEvents) {
+        reducedMotion.addEventListener("change", handleMotionPreferenceChange);
+      } else {
+        reducedMotion.addListener(handleMotionPreferenceChange);
+      }
+      syncPrologueFilm();
+    }
+
     gsap.registerPlugin(ScrollTrigger);
 
     const media = gsap.matchMedia();
@@ -118,6 +174,17 @@ export function MineralTransformationMotion() {
     }, root);
 
     return () => {
+      prologueObserver?.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      if (supportsMotionPreferenceEvents) {
+        reducedMotion.removeEventListener(
+          "change",
+          handleMotionPreferenceChange,
+        );
+      } else {
+        reducedMotion.removeListener(handleMotionPreferenceChange);
+      }
+      prologueFilm?.pause();
       media.revert();
       context.revert();
     };
