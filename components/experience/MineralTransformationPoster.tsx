@@ -39,51 +39,70 @@ export function MineralTransformationPoster() {
   return (
     <article
       aria-label="A mineral transformation study from planetary matter to a finished object"
-      className={styles.poster}
+      className={`${styles.poster} ${styles.cinematic}`}
       data-motion-root="mineral-transformation"
     >
       <MineralTransformationMotion />
 
       <section className={`${styles.panel} ${styles.prologue}`} id="experience">
+        <div aria-hidden="true" className={styles.prologueMedia}>
+          <video
+            autoPlay
+            className={styles.prologueFilm}
+            loop
+            muted
+            playsInline
+            poster={assetPath("/media/mineral-hero-first-frame-restored.webp")}
+            preload="auto"
+          >
+            <source
+              src={assetPath("/media/mineral-hero.webm")}
+              type="video/webm"
+            />
+            <source
+              src={assetPath("/media/mineral-hero.mp4")}
+              type="video/mp4"
+            />
+          </video>
+        </div>
+
         <header className={styles.posterMasthead}>
           <span aria-hidden="true">岩</span>
           <span>MINERAL UNIVERSE · TRANSFORMATION STUDY</span>
           <span aria-hidden="true">变</span>
         </header>
 
-        <figure className={styles.prologueRock}>
-          <Image
-            alt="Antarctic meteorite GRO 17102,0 presented as an archive specimen"
-            fill
-            priority
-            sizes="72vw"
-            src={assetPath("/media/field-note-02-desktop-restored.webp")}
-          />
-        </figure>
-
-        <figure
-          aria-hidden="true"
-          className={styles.pixelStrip}
-          data-motion="pixel-slice"
-        >
-          <Image
-            alt=""
-            fill
-            sizes="34vw"
-            src={assetPath("/images/editorial/meteorite-pixel-strip.png")}
-          />
-        </figure>
-
         <div className={styles.prologueCopy}>
-          <p>00 / MATTER</p>
+          <p className={styles.prologueBadge}>
+            <span>New study</span>
+            Lithos 01 / Matter to memory
+          </p>
           <h1>
-            Earth material
+            <span>Earth material</span>
             <span>becomes memory.</span>
           </h1>
           <p>
             Mineral matter, observed across four scales: planetary matter,
             archive specimen, polished unit and wearable orbit.
           </p>
+
+          <dl
+            aria-label="Mineral transformation coordinates"
+            className={styles.prologueMetrics}
+          >
+            <div>
+              <dd>4.54 BYA</dd>
+              <dt>Planetary origin</dt>
+            </div>
+            <div>
+              <dd>04</dd>
+              <dt>Material sources</dt>
+            </div>
+            <div>
+              <dd>01</dd>
+              <dt>Wearable orbit</dt>
+            </div>
+          </dl>
         </div>
 
         <p aria-hidden="true" className={`${styles.verticalNote} ${styles.verticalNoteLeft}`}>

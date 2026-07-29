@@ -22,10 +22,6 @@ export function MineralTransformationMotion() {
     const media = gsap.matchMedia();
     const context = gsap.context(() => {
       media.add(motionQuery, () => {
-        const prologue = root.querySelector<HTMLElement>("#experience");
-        const pixelSlice = root.querySelector<HTMLElement>(
-          '[data-motion="pixel-slice"]',
-        );
         const specimen = root.querySelector<HTMLElement>("#field-note");
         const specimenBody = root.querySelector<HTMLElement>(
           '[data-motion="specimen-body"]',
@@ -59,25 +55,6 @@ export function MineralTransformationMotion() {
             },
           },
         );
-
-        if (prologue && pixelSlice) {
-          gsap.fromTo(
-            pixelSlice,
-            { autoAlpha: 0.62, xPercent: 6 },
-            {
-              autoAlpha: 0.82,
-              ease: "none",
-              scrollTrigger: {
-                end: "bottom 35%",
-                id: "mineral-pixel-slice",
-                scrub: 0.25,
-                start: "top top",
-                trigger: prologue,
-              },
-              xPercent: -4,
-            },
-          );
-        }
 
         if (specimen && specimenBody && specimenScan) {
           const specimenTargets = [specimenBody, specimenScan];

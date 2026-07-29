@@ -2319,78 +2319,180 @@ html {
   }
 }
 
-/* Lithos research folio */
+/* Cinematic mineral observatory */
+
+:root {
+  --space: #03070c;
+  --space-raised: #07111a;
+  --space-ink: #f3f8fa;
+  --space-muted: rgba(222, 237, 244, 0.58);
+  --space-line: rgba(190, 222, 236, 0.16);
+  --space-accent: #79d6ff;
+  --glass-fill: rgba(255, 255, 255, 0.035);
+  --glass-line: rgba(225, 243, 250, 0.18);
+  --glass-shadow: rgba(0, 0, 0, 0.24);
+}
 
 html,
 body {
-  background: #efefec;
+  background: var(--space);
+}
+
+html {
+  scroll-padding-top: 0;
 }
 
 body {
-  color: #111312;
+  color: var(--space-ink);
+  font-family: var(--font-body), "Helvetica Neue", sans-serif;
+}
+
+.skip-link {
+  border-color: var(--glass-line);
+  color: var(--space-ink);
+  background: rgba(3, 8, 13, 0.9);
+  backdrop-filter: blur(14px);
 }
 
 .site-header {
-  border-bottom-color: rgba(17, 19, 18, 0.18);
-  color: rgba(17, 19, 18, 0.76);
-  background: rgba(239, 239, 236, 0.96);
+  top: 16px;
+  right: clamp(20px, 3vw, 48px);
+  left: clamp(20px, 3vw, 48px);
+  grid-template-columns: minmax(190px, 1fr) auto minmax(122px, 1fr);
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  color: rgba(240, 248, 251, 0.82);
+  background: transparent;
+  font-family: var(--font-body), sans-serif;
+}
+
+.site-header__brand,
+.site-header__nav,
+.site-header__index {
+  position: relative;
+  border: 1px solid var(--glass-line);
+  background: var(--glass-fill);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    0 18px 54px var(--glass-shadow);
+  backdrop-filter: blur(18px) saturate(1.24);
 }
 
 .site-header__brand {
-  color: #111312;
-  letter-spacing: 0.18em;
+  height: 48px;
+  padding: 6px 15px 6px 6px;
+  border-radius: 999px;
+  color: rgba(247, 251, 253, 0.94);
+  letter-spacing: 0.16em;
 }
 
 .site-header__mark {
-  width: 8px;
-  height: 8px;
-  border-color: #111312;
-  border-radius: 0;
-  transform: rotate(45deg);
+  position: relative;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-color: rgba(232, 247, 252, 0.3);
+  border-radius: 50%;
+  color: #f7fbfd;
+  background: rgba(255, 255, 255, 0.055);
 }
 
 .site-header__mark::after {
-  display: none;
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  content: "M";
+  font-family: var(--font-display), "Iowan Old Style", serif;
+  font-size: 17px;
+  font-style: italic;
+  transform: none;
+}
+
+.site-header__nav {
+  height: 48px;
+  padding: 5px;
+  border-radius: 999px;
+  gap: 2px;
 }
 
 .site-header__nav-item {
-  color: rgba(17, 19, 18, 0.4);
+  height: 38px;
+  padding: 0 clamp(8px, 0.9vw, 13px);
+  border-radius: 999px;
+  color: rgba(224, 238, 244, 0.58);
 }
 
 .site-header__nav-item > span {
-  color: rgba(17, 19, 18, 0.28);
+  color: rgba(222, 237, 244, 0.36);
 }
 
 .site-header__nav-item:hover,
-.site-header__nav-item:focus-visible,
-.site-header__nav-item[aria-current="location"],
+.site-header__nav-item:focus-visible {
+  color: #f6fafc;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.site-header__nav-item[aria-current="location"] {
+  color: #03070c;
+  background: rgba(246, 250, 252, 0.96);
+}
+
 .site-header__nav-item[aria-current="location"] > span {
-  color: #111312;
+  color: rgba(3, 7, 12, 0.5);
 }
 
 .site-header__nav-item::after {
-  background: #111312;
+  display: none;
 }
 
 .site-header__index {
-  color: rgba(17, 19, 18, 0.48);
+  display: inline-flex;
+  height: 48px;
+  align-items: center;
+  justify-self: end;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: rgba(232, 244, 249, 0.62);
+}
+
+.site-header__brand:focus-visible,
+.site-header__nav-item:focus-visible,
+.site-header__index:focus-visible,
+.site-coda a:focus-visible {
+  outline-color: rgba(226, 244, 251, 0.84);
 }
 
 .system-screen {
-  color: #111312;
-  background: #efefec;
+  color: var(--space-ink);
+  background:
+    radial-gradient(circle at 70% 36%, rgba(67, 145, 180, 0.16), transparent 28%),
+    var(--space);
+}
+
+.system-screen h1 {
+  font-family: var(--font-display), "Iowan Old Style", serif;
+  font-style: italic;
 }
 
 .system-screen__index,
 .system-screen p:not(.system-screen__index) {
-  color: rgba(17, 19, 18, 0.5);
+  color: var(--space-muted);
 }
 
 .site-coda {
   min-height: 100svh;
   padding: clamp(112px, 15svh, 160px) clamp(32px, 4vw, 64px) 0;
-  color: #111312;
-  background: #efefec;
+  color: var(--space-ink);
+  background:
+    radial-gradient(circle at 76% 14%, rgba(70, 153, 191, 0.13), transparent 28%),
+    radial-gradient(circle at 15% 68%, rgba(41, 85, 111, 0.1), transparent 34%),
+    var(--space);
 }
 
 .site-coda::before {
@@ -2399,7 +2501,13 @@ body {
   left: 50%;
   width: 1px;
   height: auto;
-  background: rgba(17, 19, 18, 0.08);
+  background: linear-gradient(
+    180deg,
+    rgba(187, 229, 248, 0),
+    rgba(187, 229, 248, 0.16) 18%,
+    rgba(187, 229, 248, 0.08) 86%,
+    rgba(187, 229, 248, 0)
+  );
 }
 
 .site-coda__intro {
@@ -2407,79 +2515,118 @@ body {
 }
 
 .site-coda__eyebrow {
-  color: rgba(17, 19, 18, 0.48);
+  color: rgba(220, 238, 245, 0.48);
 }
 
 .site-coda__title {
-  color: #111312;
-  font-size: clamp(58px, 6.6vw, 104px);
+  color: #f6fafc;
+  font-family: var(--font-display), "Iowan Old Style", serif;
+  font-size: clamp(62px, 6.8vw, 108px);
+  font-style: italic;
+  line-height: 0.82;
 }
 
 .site-coda__title span {
-  color: rgba(17, 19, 18, 0.5);
+  color: rgba(225, 241, 247, 0.64);
 }
 
 .site-coda__description {
-  color: rgba(17, 19, 18, 0.62);
+  color: rgba(222, 237, 244, 0.64);
+  font-family: var(--font-body), sans-serif;
+  font-weight: 300;
 }
 
 .site-coda__materials {
+  gap: 18px;
   margin-top: clamp(72px, 10svh, 112px);
-  border-color: rgba(17, 19, 18, 0.2);
+  border: 0;
 }
 
 .site-coda__material {
-  border-color: rgba(17, 19, 18, 0.18);
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: 24px;
+  background: var(--glass-fill);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    0 24px 78px rgba(0, 0, 0, 0.18);
+  transform: none;
+  backdrop-filter: blur(12px) saturate(1.15);
 }
 
-.site-coda__material:nth-child(2) {
-  transform: translateY(42px);
-}
-
-.site-coda__material:nth-child(3) {
-  transform: translateY(-24px);
-}
-
-.site-coda__material:nth-child(4) {
-  transform: translateY(20px);
+.site-coda__material:nth-child(n) {
+  border: 1px solid var(--glass-line);
 }
 
 .site-coda__figure {
-  background: #e3e3df;
+  background: #07111a;
 }
 
 .site-coda__figure img {
-  filter: grayscale(1) contrast(1.12);
+  filter: brightness(0.78) contrast(1.08) saturate(0.86);
+  transform: scale(1.01);
 }
 
 .site-coda__material:hover .site-coda__figure img {
-  filter: grayscale(0.15) contrast(1.02);
+  filter: brightness(0.98) contrast(1.03) saturate(1);
+  transform: scale(1.025);
 }
 
 .site-coda__material-copy {
-  border-top: 1px solid rgba(17, 19, 18, 0.16);
+  border-top: 1px solid rgba(224, 242, 249, 0.14);
 }
 
 .site-coda__material-copy h3 {
-  color: #111312;
+  color: #f3f8fa;
+  font-family: var(--font-display), "Iowan Old Style", serif;
+  font-style: italic;
 }
 
 .site-coda__material-copy > p:first-child,
 .site-coda__material-copy > p:last-child,
 .site-coda__closing {
-  color: rgba(17, 19, 18, 0.5);
+  color: rgba(220, 237, 244, 0.48);
 }
 
 .site-coda__closing {
   margin-top: 54px;
-  border-top: 1px solid rgba(17, 19, 18, 0.18);
+  border-top: 1px solid var(--space-line);
 }
 
 .site-coda__closing a {
-  color: #111312;
+  color: rgba(242, 249, 251, 0.86);
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .site-header {
+    grid-template-columns: minmax(172px, 1fr) auto minmax(98px, 1fr);
+  }
+
+  .site-header__nav-item {
+    padding: 0 8px;
+  }
+
+  .site-header__nav-item > span {
+    display: none;
+  }
 }
 
 @media (max-width: 900px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .site-header {
+    top: 12px;
+    right: 14px;
+    left: 14px;
+    grid-template-columns: 1fr auto;
+  }
+
+  .site-header__nav {
+    display: none;
+  }
+
   .site-coda__material:nth-child(n) {
     transform: none;
   }

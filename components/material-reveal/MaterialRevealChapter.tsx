@@ -91,6 +91,7 @@ export function MaterialRevealChapter({
   const activeMaterial =
     LITHOS_MATERIALS.find((material) => material.id === activeMaterialId) ??
     null;
+  const interactionAvailable = renderMode === "webgl" && sceneReady;
   const materialFieldState =
     renderMode === "static"
       ? {
@@ -127,12 +128,18 @@ export function MaterialRevealChapter({
     if (!section) return;
 
     const updateInteractionState = (enabled: boolean) => {
-      setInteractionActive(enabled);
-      if (!enabled) {
+      const nextEnabled = enabled && interactionAvailable;
+      setInteractionActive(nextEnabled);
+      if (!nextEnabled) {
         onActiveMaterialChange(null);
       }
-      onInteractionEnabledChange(enabled);
+      onInteractionEnabledChange(nextEnabled);
     };
+
+    if (!interactionAvailable) {
+      updateInteractionState(false);
+      return () => onInteractionEnabledChange(false);
+    }
 
     if (!("IntersectionObserver" in window)) {
       updateInteractionState(true);
@@ -151,7 +158,11 @@ export function MaterialRevealChapter({
       observer.disconnect();
       onInteractionEnabledChange(false);
     };
-  }, [onActiveMaterialChange, onInteractionEnabledChange]);
+  }, [
+    interactionAvailable,
+    onActiveMaterialChange,
+    onInteractionEnabledChange,
+  ]);
 
   useEffect(() => {
     const clearScan = (event: KeyboardEvent) => {
@@ -196,7 +207,7 @@ export function MaterialRevealChapter({
           priority={false}
           sizes="100vw"
           src={assetPath(
-            "/images/lithos-material/lithos-orbit-light-fallback.png",
+            "/images/lithos-material/bracelet-orbit-base.png",
           )}
           unoptimized
         />
@@ -207,7 +218,7 @@ export function MaterialRevealChapter({
         className={styles.semanticProductImage}
         height={1}
         src={assetPath(
-          "/images/lithos-material/lithos-orbit-light-fallback.png",
+          "/images/lithos-material/bracelet-orbit-base.png",
         )}
         unoptimized
         width={1}

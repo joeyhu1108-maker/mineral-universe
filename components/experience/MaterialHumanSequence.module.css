@@ -1,7 +1,9 @@
 .sequence {
   position: relative;
   width: 100%;
-  background: #efefec;
+  background:
+    radial-gradient(circle at 74% 38%, rgba(59, 108, 142, 0.12), transparent 30%),
+    #03070c;
 }
 
 .bridgeLayer {
@@ -24,7 +26,9 @@
   overflow: hidden;
   visibility: hidden;
   opacity: 0;
-  background: #efefec;
+  background:
+    radial-gradient(circle at 72% 44%, rgba(75, 132, 166, 0.1), transparent 32%),
+    #03070c;
 }
 
 .stage::after {
