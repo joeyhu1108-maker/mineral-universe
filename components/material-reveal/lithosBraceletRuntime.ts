@@ -1,11 +1,11 @@
 import {
   Box3,
   Color,
-  LinearSRGBColorSpace,
   Mesh,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
   Object3D,
+  SRGBColorSpace,
   Vector3,
 } from "three";
 
@@ -82,60 +82,60 @@ export function calibrateMaterial(
     id === "quartz" && material.name.toUpperCase().includes("_VEINED");
 
   if (id !== "silver" && material.map) {
-    material.map.colorSpace = LinearSRGBColorSpace;
+    material.map.colorSpace = SRGBColorSpace;
     material.map.needsUpdate = true;
   }
 
-  material.envMapIntensity = 1.2;
+  material.envMapIntensity = 1;
 
   if (id === "tiger-eye") {
-    material.color.set("#718caa");
+    material.color.set("#f4f8fb");
     material.emissive.set("#000000");
     material.emissiveIntensity = 0;
     material.metalness = 0;
-    material.roughness = 0.22;
-    material.envMapIntensity = 0.8;
+    material.roughness = 0.23;
+    material.envMapIntensity = 1.45;
   } else if (id === "quartz") {
-    material.color.set(quartzVeined ? "#dddcd6" : "#eee9df");
+    material.color.set(quartzVeined ? "#f7f5f1" : "#ffffff");
     material.emissive.set("#000000");
     material.emissiveIntensity = 0;
     material.metalness = 0;
     material.roughness = quartzVeined ? 0.32 : 0.25;
-    material.envMapIntensity = quartzVeined ? 0.8 : 0.9;
+    material.envMapIntensity = quartzVeined ? 1.05 : 1.18;
   } else if (id === "rosewood") {
-    material.color.set("#d6a17b");
+    material.color.set("#fff6ed");
     material.emissive.set("#000000");
     material.emissiveIntensity = 0;
     material.metalness = 0;
     material.roughness = 0.34;
-    material.envMapIntensity = 0.85;
+    material.envMapIntensity = 1.2;
   } else if (id === "silver") {
     material.color.set("#d6dbdd");
     material.emissive.set("#000000");
     material.emissiveIntensity = 0;
     material.metalness = 1;
     material.roughness = 0.17;
-    material.envMapIntensity = 1.35;
+    material.envMapIntensity = 1.8;
   }
 
   if (material instanceof MeshPhysicalMaterial) {
     if (id === "tiger-eye") {
-      material.anisotropy = 0.45;
-      material.clearcoat = 0.32;
-      material.clearcoatRoughness = 0.12;
+      material.anisotropy = 0.7;
+      material.clearcoat = 0.28;
+      material.clearcoatRoughness = 0.14;
       material.iridescence = 0;
     } else if (id === "quartz") {
-      material.clearcoat = quartzVeined ? 0.16 : 0.25;
-      material.clearcoatRoughness = quartzVeined ? 0.2 : 0.16;
-      material.transmission = quartzVeined ? 0.05 : 0.28;
-      material.thickness = quartzVeined ? 0.04 : 0.09;
-      material.attenuationColor.set(quartzVeined ? "#d2d1cc" : "#e6dfd3");
-      material.attenuationDistance = quartzVeined ? 0.28 : 0.45;
+      material.clearcoat = quartzVeined ? 0.14 : 0.26;
+      material.clearcoatRoughness = quartzVeined ? 0.23 : 0.18;
+      material.transmission = quartzVeined ? 0.08 : 0.22;
+      material.thickness = quartzVeined ? 0.045 : 0.12;
+      material.attenuationColor.set(quartzVeined ? "#d8d5ce" : "#eee7dc");
+      material.attenuationDistance = quartzVeined ? 0.32 : 0.52;
       material.dispersion = 0;
       material.ior = 1.46;
     } else if (id === "rosewood") {
-      material.clearcoat = 0.22;
-      material.clearcoatRoughness = 0.16;
+      material.clearcoat = 0.2;
+      material.clearcoatRoughness = 0.2;
     } else if (id === "silver") {
       material.clearcoat = 0;
       material.clearcoatRoughness = 0.2;
@@ -183,7 +183,7 @@ export function createCalibratedBracelet(
           baseRoughness: material.roughness,
           id,
           material,
-          mutedColor: baseColor.clone().lerp(new Color("#758084"), 0.16),
+          mutedColor: baseColor.clone().lerp(new Color("#758084"), 0.08),
         });
       }
       return material;
@@ -192,6 +192,8 @@ export function createCalibratedBracelet(
     object.material = Array.isArray(object.material)
       ? nextMaterials
       : nextMaterials[0];
+    object.castShadow = true;
+    object.receiveShadow = true;
     const materialId =
       objectMaterialId ??
       resolveMaterialId(object.name, nextMaterials[0]?.name);

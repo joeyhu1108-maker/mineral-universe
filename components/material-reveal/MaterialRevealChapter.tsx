@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import {
-  type CSSProperties,
   useEffect,
   useRef,
   useState,
@@ -17,10 +16,10 @@ const INTERACTION_ROOT_MARGIN = "0px 0px 25% 0px";
 const INTERACTION_THRESHOLD = 0.9;
 
 type LithosMaterial = {
-  accent: string;
   code: string;
   formula: string;
   id: LithosMaterialId;
+  image: string;
   name: string;
   note: string;
   title: string;
@@ -28,40 +27,40 @@ type LithosMaterial = {
 
 const LITHOS_MATERIALS: readonly LithosMaterial[] = [
   {
-    accent: "#62b8ff",
     code: "01 / OPTICAL FIBRE",
     formula: "SILICIFIED FIBRE · CHATOYANCY",
     id: "tiger-eye",
+    image: "/images/lithos-material/detail-blue-tiger-eye.png",
     name: "BLUE TIGER EYE",
     note:
       "Parallel fibres gather the light into a blue band that moves with the viewing angle.",
     title: "Blue tiger eye",
   },
   {
-    accent: "#dbe7ee",
     code: "02 / TRANSLUCENT FIELD",
     formula: "NATURAL QUARTZ · INCLUSION",
     id: "quartz",
+    image: "/images/lithos-material/detail-natural-quartz.png",
     name: "NATURAL QUARTZ",
     note:
       "Milky translucency and fine inclusions preserve the natural difference of every bead.",
     title: "Natural quartz",
   },
   {
-    accent: "#b98a58",
     code: "03 / ORGANIC GRAIN",
     formula: "DENSE GRAIN · WARM LUSTER",
     id: "rosewood",
+    image: "/images/lithos-material/detail-rosewood.png",
     name: "ROSEWOOD",
     note:
       "Dense brown grain introduces warmth and a measured pause between the cooler minerals.",
     title: "Rosewood",
   },
   {
-    accent: "#eef4f6",
     code: "04 / METAL JOIN",
     formula: "STERLING SILVER · 92.5%",
     id: "silver",
+    image: "/images/lithos-material/detail-s925-silver.png",
     name: "S925 SILVER",
     note:
       "Polished silver catches the highlights and closes four materials into one orbit.",
@@ -92,36 +91,12 @@ export function MaterialRevealChapter({
     LITHOS_MATERIALS.find((material) => material.id === activeMaterialId) ??
     null;
   const interactionAvailable = renderMode === "webgl" && sceneReady;
-  const materialFieldState =
+  const workbenchStatus =
     renderMode === "static"
-      ? {
-          code: "STATIC / MATERIAL FIELD",
-          description:
-            "The handless orbit remains visible when real-time rendering is unavailable. Four source materials are preserved in the closing archive.",
-          formula: "COMPOSITION PRESERVED",
-          name: "FOUR REAL MATERIAL SOURCES",
-          note: "Continue through the story to inspect each material in the closing archive.",
-          title: "Material study preserved",
-        }
+      ? "STATIC MATERIAL STUDY"
       : sceneReady
-        ? {
-            code: "CURSOR / BEAD FIELD",
-            description:
-              "Cut, drilled and selected into one orbit. Move across the finished bracelet to reveal the real material held by each bead.",
-            formula: "THE OBJECT REMAINS WHOLE",
-            name: "FOUR REAL MATERIAL SOURCES",
-            note: "Move across a bead to reveal its material. Drag only when you want another angle.",
-            title: "Move across the bracelet",
-          }
-        : {
-            code: "FIELD / PREPARING",
-            description:
-              "The finished orbit is entering the light. Its four material sources will become explorable when the scene is ready.",
-            formula: "REAL-TIME FIELD LOADING",
-            name: "LITHOS 01",
-            note: "The static composition remains visible while the interactive field prepares.",
-            title: "Preparing the material field",
-          };
+        ? "DRAG TO ORBIT · HOVER A BEAD TO INSPECT"
+        : "CALIBRATING MATERIAL LIGHT";
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -183,15 +158,7 @@ export function MaterialRevealChapter({
       data-scene-ready={sceneReady ? "true" : "false"}
       data-study={activeMaterial?.id ?? "none"}
       id="material-reveal"
-      onPointerLeave={() => {
-        onActiveMaterialChange(null);
-      }}
       ref={sectionRef}
-      style={
-        {
-          "--active-accent": activeMaterial?.accent ?? "#62b8ff",
-        } as CSSProperties
-      }
     >
       <div
         aria-hidden="true"
@@ -226,14 +193,14 @@ export function MaterialRevealChapter({
 
       <div className={styles.interface} data-material-reveal-interface>
         <div className={styles.copy}>
-          <p className={styles.index}>04 / COMPOSED OBJECT</p>
-          <p className={styles.phase}>STONE / RHYTHM / MEMORY</p>
+          <p className={styles.index}>04 / OBJECT</p>
+          <p className={styles.phase}>REAL-TIME MINERAL WORKBENCH</p>
           <h2 className={styles.title} id="material-reveal-title">
             Matter closes
             <br />
             <em>into one orbit.</em>
           </h2>
-          <p className={styles.description}>{materialFieldState.description}</p>
+          <p className={styles.cue}>{workbenchStatus}</p>
         </div>
 
         <aside
@@ -242,27 +209,32 @@ export function MaterialRevealChapter({
             activeMaterial ? styles.archiveActive : ""
           }`}
         >
+          {activeMaterial ? (
+            <Image
+              alt=""
+              className={styles.archiveImage}
+              height={58}
+              src={assetPath(activeMaterial.image)}
+              unoptimized
+              width={58}
+            />
+          ) : null}
           <div className={styles.archiveCopy}>
             <p className={styles.archiveCode}>
-              {activeMaterial?.code ?? materialFieldState.code}
+              {activeMaterial?.code ?? "MATERIAL / IDLE"}
             </p>
-            <h3>{activeMaterial?.title ?? materialFieldState.title}</h3>
+            <h3>{activeMaterial?.title ?? "Material focus"}</h3>
             <p className={styles.archiveName}>
-              {activeMaterial?.name ?? materialFieldState.name}
+              {activeMaterial?.name ?? "HOVER A BEAD"}
             </p>
             <p className={styles.archiveFormula}>
-              {activeMaterial?.formula ?? materialFieldState.formula}
+              {activeMaterial?.formula ?? "REAL-TIME INSPECTION"}
             </p>
             <p className={styles.archiveNote}>
-              {activeMaterial?.note ?? materialFieldState.note}
+              {activeMaterial?.note ?? ""}
             </p>
           </div>
         </aside>
-
-        <div aria-hidden="true" className={styles.meta}>
-          <span>LITHOS 01 / INTERACTIVE MATERIAL STUDY</span>
-          <span>NEXT / 05 MATERIAL ARCHIVE</span>
-        </div>
       </div>
 
     </section>

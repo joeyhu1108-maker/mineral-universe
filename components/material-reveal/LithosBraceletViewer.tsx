@@ -1,6 +1,11 @@
 "use client";
 
-import { Environment, Lightformer, useGLTF } from "@react-three/drei";
+import {
+  ContactShadows,
+  Environment,
+  Lightformer,
+  useGLTF,
+} from "@react-three/drei";
 import {
   Canvas,
   type ThreeEvent,
@@ -32,9 +37,11 @@ import styles from "./LithosBraceletViewer.module.css";
 
 export type { LithosMaterialId } from "./lithosBraceletRuntime";
 
-const MODEL_PATH = assetPath("/models/lithos_interactive_bracelet.glb");
-const BASE_ROTATION_X = -0.12;
-const BASE_ROTATION_Y = -0.18;
+const MODEL_PATH = assetPath(
+  "/models/lithos_interactive_bracelet.glb?v=pbr-workbench-20260730",
+);
+const BASE_ROTATION_X = -0.18;
+const BASE_ROTATION_Y = -0.22;
 const HORIZONTAL_DRAG_SPEED = 0.006;
 const VERTICAL_DRAG_SPEED = 0.0048;
 const MAX_VERTICAL_ROTATION = 0.48;
@@ -43,6 +50,7 @@ const INERTIA_FRICTION = 6.4;
 export type LithosBraceletViewerProps = {
   activeMaterialId: LithosMaterialId | null;
   inspectMode: boolean;
+  interactionEnabled?: boolean;
   onDraggingChange?: (dragging: boolean) => void;
   onMaterialHover?: (materialId: LithosMaterialId | null) => void;
   onReady?: () => void;
@@ -80,6 +88,7 @@ function BraceletModel({
   activeMaterialId,
   inspectMode,
   interaction,
+  interactionEnabled,
   onHover,
   onReady,
   reducedMotion,
@@ -87,6 +96,7 @@ function BraceletModel({
   activeMaterialId: LithosMaterialId | null;
   inspectMode: boolean;
   interaction: MutableRefObject<InteractionState>;
+  interactionEnabled: boolean;
   onHover: (materialId: LithosMaterialId | null) => void;
   onReady: () => void;
   reducedMotion: boolean;
@@ -177,7 +187,7 @@ function BraceletModel({
     group.rotation.x = BASE_ROTATION_X + motion.currentX;
     group.rotation.y = BASE_ROTATION_Y + motion.currentY;
 
-    const targetCameraZ = inspectMode ? 3.72 : 4.65;
+    const targetCameraZ = inspectMode ? 4.22 : 4.45;
     const nextCameraZ = reducedMotion
       ? targetCameraZ
       : MathUtils.damp(camera.position.z, targetCameraZ, 5.8, delta);
@@ -192,10 +202,10 @@ function BraceletModel({
       const targetColor = focused ? record.baseColor : record.mutedColor;
       const targetRoughness = focused
         ? record.baseRoughness
-        : Math.min(record.baseRoughness + 0.16, 0.72);
+        : Math.min(record.baseRoughness + 0.05, 0.72);
       const targetEnvMapIntensity = focused
         ? record.baseEnvMapIntensity
-        : record.baseEnvMapIntensity * 0.68;
+        : record.baseEnvMapIntensity * 0.88;
 
       if (reducedMotion) {
         record.material.color.copy(targetColor);
@@ -235,7 +245,7 @@ function BraceletModel({
     calibrated.meshRecords.forEach((record) => {
       const offset =
         activeMaterialId !== null && record.id === activeMaterialId
-          ? 0.0028
+          ? 0.00085
           : 0;
       const targetX = record.basePosition.x + record.direction.x * offset;
       const targetY = record.basePosition.y + record.direction.y * offset;
@@ -278,6 +288,7 @@ function BraceletModel({
   });
 
   const handlePointerMove = (event: ThreeEvent<PointerEvent>) => {
+    if (!interactionEnabled) return;
     const materialId =
       (event.object.userData.lithosMaterialId as
         | LithosMaterialId
@@ -297,10 +308,10 @@ function BraceletModel({
     <group
       onPointerMove={handlePointerMove}
       onPointerOut={clearHover}
-      position={[0, 0.18, 0]}
+      position={[0.56, 0.02, 0]}
       ref={groupRef}
       rotation={[BASE_ROTATION_X, BASE_ROTATION_Y, -0.035]}
-      scale={calibrated.scale}
+      scale={calibrated.scale * 0.8}
     >
       <primitive object={calibrated.model} />
     </group>
@@ -311,6 +322,7 @@ function ViewerScene({
   activeMaterialId,
   inspectMode,
   interaction,
+  interactionEnabled,
   onHover,
   onReady,
   reducedMotion,
@@ -318,54 +330,80 @@ function ViewerScene({
   activeMaterialId: LithosMaterialId | null;
   inspectMode: boolean;
   interaction: MutableRefObject<InteractionState>;
+  interactionEnabled: boolean;
   onHover: (materialId: LithosMaterialId | null) => void;
   onReady: () => void;
   reducedMotion: boolean;
 }) {
   return (
     <>
-      <color args={["#061314"]} attach="background" />
-      <fog args={["#061314", 5.4, 9]} attach="fog" />
-      <ambientLight color="#a8cecd" intensity={0.46} />
+      <fog args={["#04080b", 5.8, 10]} attach="fog" />
+      <ambientLight color="#b6c7cf" intensity={0.74} />
       <directionalLight
-        color="#d5f4ee"
-        intensity={1.65}
-        position={[-2.6, 3.2, 4]}
+        castShadow
+        color="#e7f3f7"
+        intensity={2.2}
+        position={[-3.2, 4.4, 4.8]}
       />
       <Environment frames={1} resolution={192}>
         <Lightformer
-          color="#c9e3ff"
-          intensity={5.8}
-          position={[-2.4, 1.2, 3]}
-          rotation-y={0.5}
-          scale={[0.38, 3.8, 1]}
+          color="#e3f2ff"
+          intensity={4.8}
+          position={[-2.6, 2.2, 3.4]}
+          rotation-y={0.42}
+          scale={[1.65, 3.4, 1]}
         />
         <Lightformer
-          color="#83c5c6"
-          intensity={3}
-          position={[2.8, 0.1, 1.4]}
-          rotation-y={-1.15}
-          scale={[0.24, 3.2, 1]}
+          color="#7fc5e9"
+          intensity={1.7}
+          position={[3.2, 0.3, 1.6]}
+          rotation-y={-1.12}
+          scale={[0.52, 3.1, 1]}
         />
         <Lightformer
           color="#f2d2b4"
-          intensity={0.38}
+          intensity={0.3}
           position={[0, -2.5, 2]}
           rotation-x={Math.PI / 2}
           scale={[3.8, 3.8, 1]}
         />
         <Lightformer
-          color="#77b8bc"
-          intensity={0.42}
+          color="#8bb8ca"
+          intensity={0.3}
           position={[0.4, 2.8, -1.4]}
           rotation-x={Math.PI / 2}
           scale={[4.2, 4.2, 1]}
         />
       </Environment>
+      <mesh
+        position={[0.56, -0.755, -0.08]}
+        receiveShadow
+        scale={[0.68, 0.05, 0.46]}
+      >
+        <cylinderGeometry args={[1, 1.04, 1, 96, 1]} />
+        <meshPhysicalMaterial
+          clearcoat={0.08}
+          clearcoatRoughness={0.72}
+          color="#0a1115"
+          metalness={0.06}
+          roughness={0.86}
+        />
+      </mesh>
+      <ContactShadows
+        blur={3.2}
+        color="#000407"
+        far={1.6}
+        frames={Infinity}
+        opacity={0.8}
+        position={[0.56, -0.72, 0]}
+        resolution={512}
+        scale={2.05}
+      />
       <BraceletModel
         activeMaterialId={activeMaterialId}
         inspectMode={inspectMode}
         interaction={interaction}
+        interactionEnabled={interactionEnabled}
         onHover={onHover}
         onReady={onReady}
         reducedMotion={reducedMotion}
@@ -377,11 +415,15 @@ function ViewerScene({
 export function LithosBraceletViewer({
   activeMaterialId,
   inspectMode,
+  interactionEnabled = true,
   onDraggingChange,
   onMaterialHover,
   onReady,
 }: LithosBraceletViewerProps) {
+  const [dragging, setDragging] = useState(false);
+  const [hasDragged, setHasDragged] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [modelHovered, setModelHovered] = useState(false);
   const reducedMotion = useReducedMotion();
   const invalidateRef = useRef<(() => void) | null>(null);
   const onDraggingChangeRef = useRef(onDraggingChange);
@@ -420,9 +462,24 @@ export function LithosBraceletViewer({
     motion.pointerId = null;
     motion.velocityX = 0;
     motion.velocityY = 0;
+    setDragging(false);
     onDraggingChangeRef.current?.(false);
     invalidateRef.current?.();
   }, [reducedMotion]);
+
+  useEffect(() => {
+    if (interactionEnabled) return;
+    const motion = interaction.current;
+    motion.dragging = false;
+    motion.pointerId = null;
+    motion.velocityX = 0;
+    motion.velocityY = 0;
+    setDragging(false);
+    setModelHovered(false);
+    onDraggingChangeRef.current?.(false);
+    onMaterialHoverRef.current?.(null);
+    invalidateRef.current?.();
+  }, [interactionEnabled]);
 
   const handleReady = useCallback(() => {
     setLoaded(true);
@@ -430,11 +487,19 @@ export function LithosBraceletViewer({
   }, []);
 
   const handleHover = useCallback((materialId: LithosMaterialId | null) => {
+    setModelHovered(materialId !== null);
     onMaterialHoverRef.current?.(materialId);
   }, []);
 
   const startDragging = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (reducedMotion || event.button !== 0) return;
+    if (
+      !interactionEnabled ||
+      !modelHovered ||
+      reducedMotion ||
+      event.button !== 0
+    ) {
+      return;
+    }
     const motion = interaction.current;
     motion.dragging = true;
     motion.pointerId = event.pointerId;
@@ -444,6 +509,7 @@ export function LithosBraceletViewer({
     motion.velocityX = 0;
     motion.velocityY = 0;
     event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(true);
     onDraggingChangeRef.current?.(true);
     invalidateRef.current?.();
   };
@@ -469,6 +535,7 @@ export function LithosBraceletViewer({
     motion.lastPointerX = event.clientX;
     motion.lastPointerY = event.clientY;
     motion.lastTime = event.timeStamp;
+    setHasDragged(true);
     invalidateRef.current?.();
   };
 
@@ -481,6 +548,7 @@ export function LithosBraceletViewer({
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
+    setDragging(false);
     onDraggingChangeRef.current?.(false);
     invalidateRef.current?.();
   };
@@ -490,7 +558,11 @@ export function LithosBraceletViewer({
       aria-busy={!loaded}
       aria-label="Lithos 手串 360 度材质检查器"
       className={styles.root}
+      data-dragging={dragging ? "true" : "false"}
+      data-has-dragged={hasDragged ? "true" : "false"}
+      data-hovered={modelHovered ? "true" : "false"}
       data-inspect={inspectMode ? "true" : "false"}
+      data-interaction={interactionEnabled ? "true" : "false"}
       data-loaded={loaded ? "true" : "false"}
       data-lithos-bracelet-viewer=""
       onPointerCancel={stopDragging}
@@ -501,19 +573,19 @@ export function LithosBraceletViewer({
       role="img"
     >
       <Canvas
-        camera={{ fov: 30, near: 0.1, far: 30, position: [0, 0.08, 4.65] }}
+        camera={{ fov: 28, near: 0.1, far: 30, position: [0, 0.08, 4.45] }}
         className={styles.canvas}
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         frameloop="demand"
         gl={{
-          alpha: false,
+          alpha: true,
           antialias: true,
           powerPreference: "high-performance",
         }}
         onCreated={(state) => {
           invalidateRef.current = state.invalidate;
           state.gl.toneMapping = AgXToneMapping;
-          state.gl.toneMappingExposure = 1.42;
+          state.gl.toneMappingExposure = 1.6;
           state.gl.domElement.setAttribute("aria-hidden", "true");
         }}
       >
@@ -522,6 +594,7 @@ export function LithosBraceletViewer({
             activeMaterialId={activeMaterialId}
             inspectMode={inspectMode}
             interaction={interaction}
+            interactionEnabled={interactionEnabled}
             onHover={handleHover}
             onReady={handleReady}
             reducedMotion={reducedMotion}
@@ -536,8 +609,8 @@ export function LithosBraceletViewer({
       </div>
 
       <div aria-hidden="true" className={styles.stageMark}>
-        <span>OBJECT STUDY</span>
-        <span>360°</span>
+        <span>DRAG TO ORBIT</span>
+        <span>HOVER TO INSPECT</span>
       </div>
     </div>
   );

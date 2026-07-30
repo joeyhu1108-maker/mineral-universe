@@ -17,6 +17,10 @@
   pointer-events: none;
 }
 
+.sequence[data-material-interactive="true"] .bridgeLayer {
+  pointer-events: auto;
+}
+
 .stage {
   position: absolute;
   inset: 0;
@@ -50,6 +54,7 @@
 .panels {
   position: relative;
   z-index: 2;
+  pointer-events: none;
 }
 
 .sequence[data-bridge-ready="true"] .stage {

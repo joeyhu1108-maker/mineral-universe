@@ -8,11 +8,11 @@ import {
   useState,
 } from "react";
 
-import type { MaterialHumanBridgeCanvasProps } from "@/components/experience/MaterialHumanBridgeCanvas";
 import {
   supportsWebGL2,
   WebGLErrorBoundary,
 } from "@/components/experience/WebGLGuard";
+import type { LithosBraceletViewerProps } from "@/components/material-reveal/LithosBraceletViewer";
 import {
   MaterialRevealChapter,
   type MaterialRevealRenderMode,
@@ -21,18 +21,16 @@ import type { LithosMaterialId } from "@/components/material-reveal/lithosBracel
 
 import styles from "./MaterialHumanSequence.module.css";
 
-const MaterialHumanBridgeCanvas = dynamic<MaterialHumanBridgeCanvasProps>(
+const LithosBraceletViewer = dynamic<LithosBraceletViewerProps>(
   () =>
-    import("@/components/experience/MaterialHumanBridgeCanvas").then(
-      (module) => module.MaterialHumanBridgeCanvas,
+    import("@/components/material-reveal/LithosBraceletViewer").then(
+      (module) => module.LithosBraceletViewer,
     ),
   { ssr: false },
 );
 
 export function MaterialHumanSequence() {
   const sequenceRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef(0);
-  const epilogueProgressRef = useRef(0);
   const interactionEnabledRef = useRef(false);
   const [activeMaterialId, setActiveMaterialId] =
     useState<LithosMaterialId | null>(null);
@@ -142,18 +140,14 @@ export function MaterialHumanSequence() {
     if (!enabled) setActiveMaterialId(null);
   }, []);
 
-  const handleReady = useCallback((braceletUuid: string) => {
+  const handleReady = useCallback(() => {
     const sequence = sequenceRef.current;
     if (sequence) {
-      sequence.dataset.braceletUuid = braceletUuid;
+      sequence.dataset.braceletUuid = "lithos-workbench";
       sequence.dataset.bridgeReady = "true";
+      sequence.dataset.materialAssets = "ready";
     }
     setSceneReady(true);
-  }, []);
-
-  const handleMaterialAssetsReady = useCallback(() => {
-    const sequence = sequenceRef.current;
-    if (sequence) sequence.dataset.materialAssets = "ready";
     setMaterialAssetsReady(true);
   }, []);
 
@@ -164,21 +158,12 @@ export function MaterialHumanSequence() {
           <div className={styles.canvas}>
             {renderMode === "webgl" ? (
               <WebGLErrorBoundary onError={handleRendererUnavailable}>
-                <MaterialHumanBridgeCanvas
+                <LithosBraceletViewer
                   activeMaterialId={activeMaterialId}
-                  epilogueAssetsEnabled={false}
-                  epilogueProgress={epilogueProgressRef}
-                  eventSource={sequenceRef}
-                  interactionActive={materialInteractionActive}
-                  interactionEnabled={interactionEnabledRef}
-                  materialAssetsEnabled
-                  onActiveMaterialChange={handleActiveMaterialChange}
-                  onEpilogueAssetsReady={() => undefined}
-                  onInvalidateReady={() => undefined}
-                  onMaterialAssetsReady={handleMaterialAssetsReady}
+                  inspectMode={activeMaterialId !== null}
+                  interactionEnabled={materialInteractionActive}
+                  onMaterialHover={handleActiveMaterialChange}
                   onReady={handleReady}
-                  onUnavailable={handleRendererUnavailable}
-                  progress={progressRef}
                 />
               </WebGLErrorBoundary>
             ) : null}
