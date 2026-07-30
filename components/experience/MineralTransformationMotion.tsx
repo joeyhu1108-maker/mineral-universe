@@ -6,8 +6,90 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import styles from "./MineralTransformationPoster.module.css";
 
-const motionQuery =
-  "(min-width: 901px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+const motionQuery = "(min-width: 901px) and (pointer: fine)";
+
+type MineralParticle = {
+  alpha: number;
+  color: string;
+  depth: number;
+  drift: number;
+  flake: boolean;
+  height: number;
+  phase: number;
+  speed: number;
+  width: number;
+  x: number;
+  y: number;
+};
+
+const particleColors = ["#dde8ec", "#9fc6d2", "#9aa6aa", "#c8bfa8"];
+
+function createMineralParticles() {
+  let seed = 0x4d494e45;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const isInTextSafeZone = (x: number, y: number) =>
+    y < 0.17 ||
+    (x > 0.37 && x < 0.63 && y > 0.23 && y < 0.33) ||
+    (x > 0.24 && x < 0.76 && y > 0.3 && y < 0.57) ||
+    (x > 0.24 && x < 0.76 && y > 0.54 && y < 0.64) ||
+    (x > 0.2 && x < 0.8 && y > 0.62 && y < 0.79) ||
+    (x > 0.4 && x < 0.6 && y > 0.86);
+
+  return Array.from({ length: 72 }, (_, index): MineralParticle => {
+    const zone = index % 25;
+    let x = 0.94;
+    let y = 0.5;
+
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      if (zone < 11) {
+        x = 0.66 + random() * 0.3;
+        y = 0.18 + random() * 0.64;
+      } else if (zone < 19) {
+        x = 0.04 + random() * 0.3;
+        y = 0.18 + random() * 0.6;
+      } else if (zone < 23) {
+        x = 0.08 + random() * 0.84;
+        y = 0.76 + random() * 0.17;
+      } else {
+        x = 0.28 + random() * 0.44;
+        y = 0.18 + random() * 0.64;
+      }
+
+      if (!isInTextSafeZone(x, y)) break;
+    }
+
+    const flake = index >= 64;
+    const middle = index >= 32 && !flake;
+    const colorRoll = random();
+    const colorIndex =
+      colorRoll < 0.54 ? 0 : colorRoll < 0.8 ? 1 : colorRoll < 0.96 ? 2 : 3;
+
+    return {
+      alpha: flake
+        ? 0.12 + random() * 0.16
+        : middle
+          ? 0.09 + random() * 0.13
+          : 0.05 + random() * 0.07,
+      color: particleColors[colorIndex],
+      depth: flake ? 1 : middle ? 0.7 : 0.4,
+      drift: flake ? 10 : middle ? 7 : 4,
+      flake,
+      height: flake ? 0.5 + random() * 0.7 : 0,
+      phase: random() * Math.PI * 2,
+      speed: 0.00014 + random() * 0.0001,
+      width: flake
+        ? 1.4 + random() * 1.8
+        : middle
+          ? 0.65 + random() * 0.7
+          : 0.35 + random() * 0.4,
+      x,
+      y,
+    };
+  });
+}
 
 export function MineralTransformationMotion() {
   const spineRef = useRef<HTMLSpanElement>(null);
@@ -21,48 +103,245 @@ export function MineralTransformationMotion() {
     const prologueFilm = root.querySelector<HTMLVideoElement>(
       '[data-motion="prologue-film"]',
     );
+    const particleCanvas = root.querySelector<HTMLCanvasElement>(
+      '[data-motion="mineral-particles"]',
+    );
+    const particleContext = particleCanvas?.getContext("2d") ?? null;
+    const particleMotion = window.matchMedia(motionQuery);
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
+    const supportsIntersectionObserver = "IntersectionObserver" in window;
     const supportsMotionPreferenceEvents =
       typeof reducedMotion.addEventListener === "function";
+    const supportsParticleMotionEvents =
+      typeof particleMotion.addEventListener === "function";
+    const particles = createMineralParticles();
     let prologueVisible = false;
+    let particleFrame = 0;
+    let particleHeight = 0;
+    let particlePointerStrength = 0;
+    let particlePointerTargetStrength = 0;
+    let particlePointerTargetX = 0.5;
+    let particlePointerTargetY = 0.5;
+    let particlePointerX = 0.5;
+    let particlePointerY = 0.5;
+    let particleRunning = false;
+    let particleWidth = 0;
 
-    const syncPrologueFilm = () => {
-      if (!prologueFilm) return;
+    const drawParticleField = (time: number) => {
+      if (!particleCanvas || !particleContext || !particleWidth || !particleHeight) {
+        return;
+      }
 
+      particlePointerX +=
+        (particlePointerTargetX - particlePointerX) * 0.055;
+      particlePointerY +=
+        (particlePointerTargetY - particlePointerY) * 0.055;
+      particlePointerStrength +=
+        (particlePointerTargetStrength - particlePointerStrength) * 0.055;
+
+      particleContext.clearRect(0, 0, particleWidth, particleHeight);
+      particleContext.save();
+      particleContext.globalCompositeOperation = "lighter";
+
+      for (const particle of particles) {
+        const wave = time * particle.speed + particle.phase;
+        let x =
+          particle.x * particleWidth +
+          Math.sin(wave) * particle.drift +
+          (particlePointerX - 0.5) * particle.drift * particle.depth;
+        let y =
+          particle.y * particleHeight +
+          Math.cos(wave * 0.73) * particle.drift * 0.55 +
+          (particlePointerY - 0.5) *
+            particle.drift *
+            particle.depth *
+            0.7;
+        const pointerX = particlePointerX * particleWidth;
+        const pointerY = particlePointerY * particleHeight;
+        const deltaX = x - pointerX;
+        const deltaY = y - pointerY;
+        const distance = Math.hypot(deltaX, deltaY);
+
+        if (distance > 0 && distance < 135 && particlePointerStrength > 0.01) {
+          const push =
+            (1 - distance / 135) *
+            18 *
+            particle.depth *
+            particlePointerStrength;
+          x += (deltaX / distance) * push;
+          y += (deltaY / distance) * push;
+        }
+
+        particleContext.fillStyle = particle.color;
+
+        if (particle.flake) {
+          particleContext.save();
+          particleContext.globalAlpha = particle.alpha;
+          particleContext.translate(x, y);
+          particleContext.rotate(particle.phase + time * particle.speed * 0.12);
+          particleContext.fillRect(
+            -particle.width / 2,
+            -particle.height / 2,
+            particle.width,
+            particle.height,
+          );
+          particleContext.restore();
+          continue;
+        }
+
+        const radius = particle.width / 2;
+        particleContext.globalAlpha = particle.alpha * 0.24;
+        particleContext.beginPath();
+        particleContext.arc(x, y, Math.min(radius * 2.4, 3), 0, Math.PI * 2);
+        particleContext.fill();
+        particleContext.globalAlpha = particle.alpha;
+        particleContext.beginPath();
+        particleContext.arc(x, y, radius, 0, Math.PI * 2);
+        particleContext.fill();
+      }
+
+      particleContext.restore();
+    };
+
+    const resizeParticleField = () => {
+      if (!prologue || !particleCanvas || !particleContext) return;
+      if (!particleMotion.matches) {
+        particleWidth = 0;
+        particleHeight = 0;
+        particleCanvas.width = 1;
+        particleCanvas.height = 1;
+        return;
+      }
+
+      particleWidth = prologue.clientWidth;
+      particleHeight = prologue.clientHeight;
+      const density = Math.min(window.devicePixelRatio || 1, 1.5);
+      particleCanvas.width = Math.max(1, Math.round(particleWidth * density));
+      particleCanvas.height = Math.max(1, Math.round(particleHeight * density));
+      particleContext.setTransform(density, 0, 0, density, 0, 0);
+      drawParticleField(0);
+    };
+
+    const renderParticleField = (time: number) => {
+      if (!particleRunning) return;
+      drawParticleField(time);
+      particleFrame = window.requestAnimationFrame(renderParticleField);
+    };
+
+    const startParticleField = () => {
+      if (!particleCanvas || !particleContext || particleRunning) return;
+      particleRunning = true;
+      particleCanvas.dataset.particleState = "running";
+      particleFrame = window.requestAnimationFrame(renderParticleField);
+    };
+
+    const stopParticleField = (state: "disabled" | "paused" | "static") => {
+      particleRunning = false;
+      if (particleFrame) {
+        window.cancelAnimationFrame(particleFrame);
+        particleFrame = 0;
+      }
+      if (particleCanvas) particleCanvas.dataset.particleState = state;
+    };
+
+    const syncPrologueMedia = () => {
       const shouldPlay =
         prologueVisible && !document.hidden && !reducedMotion.matches;
 
-      if (shouldPlay && prologueFilm.paused) {
-        void prologueFilm.play().catch(() => undefined);
-      } else if (!shouldPlay && !prologueFilm.paused) {
-        prologueFilm.pause();
+      if (prologueFilm) {
+        if (shouldPlay && prologueFilm.paused) {
+          void prologueFilm.play().catch(() => undefined);
+        } else if (!shouldPlay && !prologueFilm.paused) {
+          prologueFilm.pause();
+        }
+      }
+
+      const shouldAnimateParticles =
+        shouldPlay &&
+        particleMotion.matches &&
+        supportsIntersectionObserver &&
+        Boolean(particleContext);
+
+      if (shouldAnimateParticles) {
+        startParticleField();
+      } else if (
+        particleContext &&
+        prologueVisible &&
+        !document.hidden &&
+        reducedMotion.matches
+      ) {
+        stopParticleField("static");
+        drawParticleField(0);
+      } else if (!particleMotion.matches) {
+        stopParticleField("disabled");
+        particleContext?.clearRect(0, 0, particleWidth, particleHeight);
+      } else {
+        stopParticleField("paused");
       }
     };
 
     const handleVisibilityChange = () => {
-      syncPrologueFilm();
+      syncPrologueMedia();
     };
     const handleMotionPreferenceChange = () => {
-      syncPrologueFilm();
+      syncPrologueMedia();
+    };
+    const handleParticleMotionChange = () => {
+      resizeParticleField();
+      syncPrologueMedia();
+    };
+    const handleParticlePointerMove = (event: PointerEvent) => {
+      if (!prologue) return;
+      const bounds = prologue.getBoundingClientRect();
+      particlePointerTargetX = Math.min(
+        1,
+        Math.max(0, (event.clientX - bounds.left) / bounds.width),
+      );
+      particlePointerTargetY = Math.min(
+        1,
+        Math.max(0, (event.clientY - bounds.top) / bounds.height),
+      );
+      particlePointerTargetStrength = 1;
+    };
+    const handleParticlePointerLeave = () => {
+      particlePointerTargetX = 0.5;
+      particlePointerTargetY = 0.5;
+      particlePointerTargetStrength = 0;
     };
     const prologueObserver =
-      prologue && prologueFilm && "IntersectionObserver" in window
+      prologue && supportsIntersectionObserver
         ? new IntersectionObserver(
             ([entry]) => {
               prologueVisible = entry?.isIntersecting ?? false;
-              syncPrologueFilm();
+              if (!prologueVisible) handleParticlePointerLeave();
+              syncPrologueMedia();
             },
             { threshold: 0.01 },
           )
         : null;
+    const particleResizeObserver =
+      prologue && particleCanvas && "ResizeObserver" in window
+        ? new ResizeObserver(() => {
+            resizeParticleField();
+            syncPrologueMedia();
+          })
+        : null;
 
-    if (prologue && prologueFilm) {
+    if (prologue) {
       if (prologueObserver) {
         const bounds = prologue.getBoundingClientRect();
         prologueVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
         prologueObserver.observe(prologue);
+      }
+      if (particleCanvas && particleContext) {
+        resizeParticleField();
+        particleResizeObserver?.observe(prologue);
+        prologue.addEventListener("pointermove", handleParticlePointerMove, {
+          passive: true,
+        });
+        prologue.addEventListener("pointerleave", handleParticlePointerLeave);
       }
       document.addEventListener("visibilitychange", handleVisibilityChange);
       if (supportsMotionPreferenceEvents) {
@@ -70,7 +349,12 @@ export function MineralTransformationMotion() {
       } else {
         reducedMotion.addListener(handleMotionPreferenceChange);
       }
-      syncPrologueFilm();
+      if (supportsParticleMotionEvents) {
+        particleMotion.addEventListener("change", handleParticleMotionChange);
+      } else {
+        particleMotion.addListener(handleParticleMotionChange);
+      }
+      syncPrologueMedia();
     }
 
     gsap.registerPlugin(ScrollTrigger);
@@ -175,6 +459,15 @@ export function MineralTransformationMotion() {
 
     return () => {
       prologueObserver?.disconnect();
+      particleResizeObserver?.disconnect();
+      prologue?.removeEventListener(
+        "pointermove",
+        handleParticlePointerMove,
+      );
+      prologue?.removeEventListener(
+        "pointerleave",
+        handleParticlePointerLeave,
+      );
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (supportsMotionPreferenceEvents) {
         reducedMotion.removeEventListener(
@@ -184,6 +477,16 @@ export function MineralTransformationMotion() {
       } else {
         reducedMotion.removeListener(handleMotionPreferenceChange);
       }
+      if (supportsParticleMotionEvents) {
+        particleMotion.removeEventListener(
+          "change",
+          handleParticleMotionChange,
+        );
+      } else {
+        particleMotion.removeListener(handleParticleMotionChange);
+      }
+      stopParticleField("disabled");
+      particleContext?.clearRect(0, 0, particleWidth, particleHeight);
       prologueFilm?.pause();
       media.revert();
       context.revert();

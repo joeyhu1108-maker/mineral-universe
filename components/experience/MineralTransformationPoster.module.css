@@ -886,6 +886,17 @@
   background: #010409;
 }
 
+.prologueParticles {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  contain: strict;
+  pointer-events: none;
+  opacity: 0.64;
+}
+
 .prologueDepth {
   z-index: 0;
   object-fit: cover;
@@ -1421,6 +1432,10 @@
 }
 
 @media (max-width: 900px) {
+  .prologueParticles {
+    display: none;
+  }
+
   .cinematic .posterMasthead {
     top: 82px;
     width: auto;
@@ -1504,6 +1519,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .prologueParticles {
+    opacity: 0.46;
+  }
+
   .prologueFilm {
     display: none;
   }

@@ -82,6 +82,12 @@ export function MineralTransformationPoster() {
           </video>
         </div>
 
+        <canvas
+          aria-hidden="true"
+          className={styles.prologueParticles}
+          data-motion="mineral-particles"
+        />
+
         <header className={styles.posterMasthead}>
           <span aria-hidden="true">岩</span>
           <span>MINERAL UNIVERSE · TRANSFORMATION STUDY</span>
